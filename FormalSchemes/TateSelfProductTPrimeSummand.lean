@@ -1,13 +1,10 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.TateSelfProductGlueTPrime
 import FormalSchemes.PullbackIsoRangeLegs
-
-set_option linter.style.header false
--- The completed-tensor interchange charts range over the nested localization/completion towers of
--- the completed tensor product, which are slow for the elaborator and the kernel; raise the budgets
--- (matching `TateSelfProductGlueTPrime.lean`).
-set_option linter.style.setOption false
-set_option maxHeartbeats 3200000
-set_option synthInstance.maxHeartbeats 1000000
 
 /-!
 # The four-chart Tate self-product `t'` in summand-permutation form
@@ -60,6 +57,10 @@ variable (R : Type u) [CommRing R] (I : Ideal R) (q : R)
 
 /-! ### The uniform both-overlap range equality, dispatched by Klein-four shape -/
 
+set_option maxHeartbeats 3200000 in
+-- The completed-tensor interchange charts range over the nested localization/completion towers of
+-- the completed tensor product, which are slow for the elaborator and the kernel; raise the budgets
+-- (matching `TateSelfProductGlueTPrime.lean`).
 /-- **The both-overlap range equality** for every pairwise-distinct triple: the range of the
 both-factor overlap chart equals the intersection `im (f i j) ∩ im (f i k)` of the two
 triple-overlap charts. Proved by a single `Bool × Bool` case split (mirroring
@@ -186,6 +187,10 @@ def tateSelfProductD (hI : I.FG) (i j k : Bool × Bool)
     tateSelfProductGlueT' R I q hI i j k hij hik hjk ≫
       (tateSelfProductBothChartIso R I q hI j k i hjk hij.symm hik.symm).inv
 
+set_option maxHeartbeats 3200000 in
+-- The completed-tensor interchange charts range over the nested localization/completion towers of
+-- the completed tensor product, which are slow for the elaborator and the kernel; raise the budgets
+-- (matching `TateSelfProductGlueTPrime.lean`).
 /-- **The defining law of `tateSelfProductD`.** Composing the conjugated self-map with the
 both-chart `bothFactorOverlapChart` exposes the genuine transition `t i j ≫ f j i` on the shared
 overlap:

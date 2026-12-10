@@ -1,7 +1,10 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.AdicSectionsInvariant
 import FormalSchemes.TateInvNodeChartOverlapAdic
-
-set_option linter.style.header false
 
 /-!
 # Hypothesis 3 of the node chart's four: the morphism is invariant, and for a structural reason
@@ -100,7 +103,6 @@ variable [TopologicalSpace R] [IsAdicRing I] [IsNoetherianRing R] (hq : q ∈ I)
 
 /-! ### The candidate homomorphism is a section map -/
 
-set_option linter.style.setOption false in
 set_option backward.isDefEq.respectTransparency false in
 /-- **`AlgebraicGeometry.nodeChartSectionsHom` is the section map of
 `T_inv|_{π⁻¹ V₀} ⟶ T_inv ⟶ T_inv/⟨σ⟩` over the node chart's open.** Its definition is the
@@ -119,11 +121,10 @@ theorem nodeChartSectionsHom_eq :
           (actionQuotientπ (tateInvPeriodAction R I q hq hI))
           (tateInvNodeChartQuotientOpens R I q hq hI)) := by
   rw [LocallyRingedSpace.sectionsMapOfRangeSubset_comp_opens _ _ _
-    (le_of_eq (LocallyRingedSpace.range_ofRestrict _ _)), nodeChartSectionsHom,
+    (le_of_eq (LocallyRingedSpace.range_ofRestrict' _ _)), nodeChartSectionsHom,
     LocallyRingedSpace.restrictTopSectionsIso_inv_eq _ _
-      (le_of_eq (LocallyRingedSpace.range_ofRestrict _ _))]
+      (le_of_eq (LocallyRingedSpace.range_ofRestrict' _ _))]
 
-set_option linter.style.setOption false in
 set_option backward.isDefEq.respectTransparency false in
 /-- **`AlgebraicGeometry.nodeChartPsi` is invariant on global sections.** By
 `AlgebraicGeometry.nodeChartSectionsHom_eq` it is the section map of an invariant morphism, and

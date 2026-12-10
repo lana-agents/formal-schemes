@@ -1,6 +1,9 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.Spf
-
-set_option linter.style.header false
 
 /-!
 # Stalks of `O_{Spf R}` as a limit: the comparison map, and the question

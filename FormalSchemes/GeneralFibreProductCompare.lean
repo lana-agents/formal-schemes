@@ -1,8 +1,11 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.BothDatumFibreAdicOverBase
 import FormalSchemes.GeneralFibreProductLiftAdic
 import FormalSchemes.GeneralFibreProductLiftUniqueAdic
-
-set_option linter.style.header false
 
 /-!
 # The general fibre product is unique up to canonical isomorphism

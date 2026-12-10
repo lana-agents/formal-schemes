@@ -1,8 +1,11 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.ChartSpfHomColimitTarget
 import FormalSchemes.SpfHomOfFamily
 import FormalSchemes.OpenImmersionIsoOfRangeEq
-
-set_option linter.style.header false
 
 /-!
 # EGA I, 10.6.10 at a cover that need not be affine, and the locality of the colimit property
@@ -133,7 +136,6 @@ def spfHomOfFamily : locallyRingedSpaceObj I ⟶ X :=
   (basicOpenCover I r hI hcov).glueMorphisms (chartHom I f hf hI r U hr Y e hY)
     (fun i j => chartHom_pullback_compat I f hf hI r U hr Y e hY i j)
 
-set_option linter.style.setOption false in
 -- The cover of the thickening is given by `chartOpen`, stated about the *scheme*
 -- `Spec (CommRingCat.of _)`, while `thickeningMap` and the joint-epi lemma are stated about
 -- `Spec.locallyRingedSpaceObj (CommRingCat.of _)`. The two are `rfl` but not at `instances`
@@ -320,7 +322,7 @@ The identification is `LocallyRingedSpace.IsOpenImmersion.isoRestrictOfRangeEq`
 (`FormalSchemes.OpenImmersionIsoOfRangeEq`) at the basic-open chart, an open immersion of range
 `D(r)` by `range_basicOpenChart_base`; all this site supplies is that range. Issue 1479 routed it
 there — before that this was a fourth hand-rolled call of
-`LocallyRingedSpace.IsOpenImmersion.isoOfRangeEq` against `ofRestrict`. -/
+`LocallyRingedSpace.IsOpenImmersion.isoOfRangeEq'` against `ofRestrict`. -/
 def formalLineFormalChartIso (b : Bool) :
     (locallyRingedSpaceObj formalLineIdeal).restrict (formalLineFormalOpen b).isOpenEmbedding ≅
       locallyRingedSpaceObj (awayCompletionIdeal formalLineIdeal (formalLineElem b)) :=

@@ -1,10 +1,13 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.AssociatedGraded
 import Mathlib.RingTheory.AdicCompletion.Basic
 import Mathlib.Algebra.DirectSum.Internal
 import Mathlib.RingTheory.Noetherian.Defs
 import Mathlib.LinearAlgebra.Finsupp.LinearCombination
-
-set_option linter.style.header false
 
 /-!
 # A complete separated ring with Noetherian associated graded is Noetherian

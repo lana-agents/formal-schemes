@@ -1,8 +1,9 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.TateTensorOverlapChartIso
-
-set_option linter.style.header false
-set_option linter.style.setOption false
-set_option maxHeartbeats 3200000
 
 /-!
 # The tensored Tate two-chart overlap is a single chart: the both-factor shape
@@ -65,6 +66,8 @@ namespace AlgebraicGeometry
 
 variable (R : Type u) [CommRing R] (I : Ideal R) (q : R)
 
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
 /-- **The merged and the coproduct both-factor overlap charts have the same range.** The merged
 side is the intersection `D(inl (x+y)) ⊓ D(inr (x+y))`; rewriting each factor by 705a's
 `selfProductBasicOpen_inl_add` / `_inr_add` and distributing gives precisely the four-fold union
@@ -106,7 +109,7 @@ def tensorOverlapChartIsoBoth (hq : q ∈ I) (hI : I.FG) :
     (B := annulusAlgebra R I q) I (overlapX R I q + overlapY R I q)
     (overlapX R I q + overlapY R I q) hI
   haveI := isOpenImmersion_bothFactorOverlapChart R I q hq hI
-  LocallyRingedSpace.IsOpenImmersion.isoOfRangeEq _ _
+  LocallyRingedSpace.IsOpenImmersion.isoOfRangeEq' _ _
     (range_bothFactorOverlapChart_eq R I q hq hI)
 
 /-- **The both-factor identification is a morphism over `Spf C`**: composing it with the four-fold
@@ -120,7 +123,7 @@ theorem tensorOverlapChartIsoBoth_hom_fac (hq : q ∈ I) (hI : I.FG) :
     (B := annulusAlgebra R I q) I (overlapX R I q + overlapY R I q)
     (overlapX R I q + overlapY R I q) hI
   haveI := isOpenImmersion_bothFactorOverlapChart R I q hq hI
-  exact LocallyRingedSpace.IsOpenImmersion.isoOfRangeEq_hom_fac _ _
+  exact LocallyRingedSpace.IsOpenImmersion.isoOfRangeEq'_hom_fac _ _
     (range_bothFactorOverlapChart_eq R I q hq hI)
 
 /-- The reverse factorisation of `tensorOverlapChartIsoBoth_hom_fac`, shipped because the glue-datum
@@ -135,7 +138,7 @@ theorem tensorOverlapChartIsoBoth_inv_fac (hq : q ∈ I) (hI : I.FG) :
     (B := annulusAlgebra R I q) I (overlapX R I q + overlapY R I q)
     (overlapX R I q + overlapY R I q) hI
   haveI := isOpenImmersion_bothFactorOverlapChart R I q hq hI
-  exact LocallyRingedSpace.IsOpenImmersion.isoOfRangeEq_inv_fac _ _
+  exact LocallyRingedSpace.IsOpenImmersion.isoOfRangeEq'_inv_fac _ _
     (range_bothFactorOverlapChart_eq R I q hq hI)
 
 end AlgebraicGeometry

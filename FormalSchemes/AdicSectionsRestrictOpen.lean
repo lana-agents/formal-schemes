@@ -1,7 +1,10 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.AdicSectionsChart
 import FormalSchemes.OpenFormalSubscheme
-
-set_option linter.style.header false
 
 /-!
 # Adicity over `ψ` on an open formal subscheme is a condition on charts of the ambient

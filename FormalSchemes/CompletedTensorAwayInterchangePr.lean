@@ -1,10 +1,10 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.CompletedTensorAwayInterchangeSpf
 import FormalSchemes.AffineFibreProduct
-
-set_option linter.style.header false
-set_option linter.style.setOption false
-set_option maxHeartbeats 3200000
-set_option synthInstance.maxHeartbeats 1000000
 
 /-!
 # Naturality of the second projection under the away-localization interchange
@@ -46,6 +46,8 @@ variable {R : Type u} [CommRing R] (I : Ideal R)
 variable {A B : Type u} [CommRing A] [CommRing B] [Algebra R A] [Algebra R B]
 variable (f : A)
 
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
 /-- **The interchange open immersion is a morphism over the affine base `Spf B`.** Composing the
 away-localization interchange chart `Spf((A{1/f}) ⊗̂_R B) ⟶ Spf(A ⊗̂_R B)` with the second
 projection `fibrePr₂ = Spf(inr) : Spf(A ⊗̂_R B) ⟶ Spf B` recovers the second projection of the

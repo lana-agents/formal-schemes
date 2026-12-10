@@ -1,12 +1,10 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.TateDiagonalPreimageBounds
 import FormalSchemes.TateMixedChartDescent
-
-set_option linter.style.header false
-set_option linter.style.setOption false
-set_option linter.unusedSectionVars false
-set_option maxHeartbeats 3200000
-set_option synthInstance.maxHeartbeats 1000000
-set_option maxRecDepth 8000
 
 /-!
 # Global closedness of the range of the Tate self-product diagonal
@@ -64,6 +62,8 @@ That is eight branches, tabulated in `mem_range_of_branch`'s uses below.
 * [Grothendieck, *Éléments de géométrie algébrique I*][EGA1], Ch. I, §10.15.
 -/
 
+set_option maxRecDepth 8000
+
 noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Topology
@@ -78,6 +78,7 @@ variable [TopologicalSpace R] [IsAdicRing I]
 
 /-! ### The range decomposition of the glued diagonal -/
 
+omit [TopologicalSpace R] [IsAdicRing I] in
 /-- **Range decomposition of the glued diagonal.** The range of `Δ.base` is the union, over the two
 curve charts `b : ULift Bool`, of the ranges of the diagonal-chart composites
 `diagChart ≫ ι (b, b)`. This follows from the joint surjectivity of the two curve-chart
@@ -114,30 +115,35 @@ section Legs
 
 variable (hI : I.FG)
 
+omit [IsNoetherianRing R] [TopologicalSpace R] [IsAdicRing I] in
 /-- The `dAX` leg of the second-factor overlap chart. -/
 theorem inl_comp_secondFactorOverlapChart :
     (coprod.inl : dAX R I q ⟶ dAX R I q ⨿ dAY R I q) ≫ secondFactorOverlapChart R I q hI =
       rightInterchangeOpenImmersion (A := annulusAlgebra R I q) I (overlapX R I q) hI :=
   coprod.inl_desc _ _
 
+omit [IsNoetherianRing R] [TopologicalSpace R] [IsAdicRing I] in
 /-- The `dAY` leg of the second-factor overlap chart. -/
 theorem inr_comp_secondFactorOverlapChart :
     (coprod.inr : dAY R I q ⟶ dAX R I q ⨿ dAY R I q) ≫ secondFactorOverlapChart R I q hI =
       rightInterchangeOpenImmersion (A := annulusAlgebra R I q) I (overlapY R I q) hI :=
   coprod.inr_desc _ _
 
+omit [IsNoetherianRing R] [TopologicalSpace R] [IsAdicRing I] in
 /-- The `dXA` leg of the first-factor overlap chart. -/
 theorem inl_comp_firstFactorOverlapChart :
     (coprod.inl : dXA R I q ⟶ dXA R I q ⨿ dYA R I q) ≫ firstFactorOverlapChart R I q hI =
       interchangeOpenImmersion (B := annulusAlgebra R I q) I (overlapX R I q) hI :=
   coprod.inl_desc _ _
 
+omit [IsNoetherianRing R] [TopologicalSpace R] [IsAdicRing I] in
 /-- The `dYA` leg of the first-factor overlap chart. -/
 theorem inr_comp_firstFactorOverlapChart :
     (coprod.inr : dYA R I q ⟶ dXA R I q ⨿ dYA R I q) ≫ firstFactorOverlapChart R I q hI =
       interchangeOpenImmersion (B := annulusAlgebra R I q) I (overlapY R I q) hI :=
   coprod.inr_desc _ _
 
+omit [IsNoetherianRing R] [TopologicalSpace R] [IsAdicRing I] in
 /-- **The `dAX`-summand transition composite** of the second-factor overlap: the shape bounded by
 `spfPreimage_range_diagChart_subset_second_dAX_*`. -/
 theorem inl_comp_secondTransition_comp_chart :
@@ -150,6 +156,7 @@ theorem inl_comp_secondTransition_comp_chart :
       (rightSummandInv R I q hI).hom ≫ coprod.inr := coprod.inl_desc _ _
   rw [← Category.assoc, htr, Category.assoc, inr_comp_secondFactorOverlapChart]
 
+omit [IsNoetherianRing R] [TopologicalSpace R] [IsAdicRing I] in
 /-- **The `dAY`-summand transition composite** of the second-factor overlap. -/
 theorem inr_comp_secondTransition_comp_chart :
     (coprod.inr : dAY R I q ⟶ dAX R I q ⨿ dAY R I q) ≫
@@ -161,6 +168,7 @@ theorem inr_comp_secondTransition_comp_chart :
       (rightSummandInv R I q hI).inv ≫ coprod.inl := coprod.inr_desc _ _
   rw [← Category.assoc, htr, Category.assoc, inl_comp_secondFactorOverlapChart]
 
+omit [IsNoetherianRing R] [TopologicalSpace R] [IsAdicRing I] in
 /-- **The `dXA`-summand transition composite** of the first-factor overlap. -/
 theorem inl_comp_firstTransition_comp_chart :
     (coprod.inl : dXA R I q ⟶ dXA R I q ⨿ dYA R I q) ≫
@@ -172,6 +180,7 @@ theorem inl_comp_firstTransition_comp_chart :
       (firstSummandInv R I q hI).hom ≫ coprod.inr := coprod.inl_desc _ _
   rw [← Category.assoc, htr, Category.assoc, inr_comp_firstFactorOverlapChart]
 
+omit [IsNoetherianRing R] [TopologicalSpace R] [IsAdicRing I] in
 /-- **The `dYA`-summand transition composite** of the first-factor overlap. -/
 theorem inr_comp_firstTransition_comp_chart :
     (coprod.inr : dYA R I q ⟶ dXA R I q ⨿ dYA R I q) ≫
@@ -214,6 +223,7 @@ theorem mem_range_of_branch {W X Y Z : LocallyRingedSpace.{u}}
 
 section MixedCharts
 
+omit [TopologicalSpace R] [IsAdicRing I] in
 /-- **The mixed chart `(false, true)`.** The preimage of `range Δ.base` under the chart inclusion
 is exactly the union of the two graph pieces `Q_x ∪ Q_y`. -/
 theorem preimage_range_diagonal_ft (hq : q ∈ I) (hI : I.FG) :
@@ -263,6 +273,7 @@ theorem preimage_range_diagonal_ft (hq : q ∈ I) (hI : I.FG) :
     · exact range_spfGraphCodiagX_ft_subset R I q hq hI ⟨w, rfl⟩
     · exact range_spfGraphCodiagY_ft_subset R I q hq hI ⟨w, rfl⟩
 
+omit [TopologicalSpace R] [IsAdicRing I] in
 /-- **The mixed chart `(true, false)`.** The mirror of `preimage_range_diagonal_ft`, with the two
 factor-swapped graph pieces. -/
 theorem preimage_range_diagonal_tf (hq : q ∈ I) (hI : I.FG) :
@@ -314,6 +325,7 @@ theorem preimage_range_diagonal_tf (hq : q ∈ I) (hI : I.FG) :
 
 /-! ### The mixed-chart coe-preimage is closed -/
 
+omit [TopologicalSpace R] [IsAdicRing I] in
 /-- **The coe-preimage of `range Δ.base` over a mixed chart `(b, ¬b)` is closed** (issue 424-ii).
 This is the genuine new content over the corrected inversion model: the diagonal-over-overlap locus
 in the mixed chart is the union of the two graphs of the 𝔾m-inversion transition, each realised as
@@ -338,6 +350,7 @@ theorem isClosed_coe_preimage_range_diagonal_offChart (hq : q ∈ I) (hI : I.FG)
 
 /-! ### Global closedness and the closed embedding -/
 
+omit [TopologicalSpace R] [IsAdicRing I] in
 /-- **The range of the glued Tate self-product diagonal is closed.** Checked local-at-target along
 the four-chart open cover: on the diagonal charts by `restrictPreimage_diagonal_diagChart`, on the
 mixed charts by `isClosed_coe_preimage_range_diagonal_offChart`. -/
@@ -359,6 +372,7 @@ theorem isClosed_range_tateSelfProductDiagonal_base (hq : q ∈ I) (hI : I.FG) :
   | true, false =>
     exact isClosed_coe_preimage_range_diagonal_offChart R I q hq hI (⟨true⟩ : ULift.{u} Bool)
 
+omit [TopologicalSpace R] [IsAdicRing I] in
 /-- **The base map of the glued Tate self-product diagonal is a topological embedding.** It is a
 section of the first projection `pr₁` (`tateSelfProductDiagonal_comp_pr₁`), hence a
 left-invertible continuous map. -/
@@ -371,6 +385,7 @@ theorem isEmbedding_tateSelfProductDiagonal_base (hq : q ∈ I) (hI : I.FG) :
     (tateSelfProductPr₁ R I q hq hI).base.hom.continuous
     (tateSelfProductDiagonal R I q hq hI).base.hom.continuous
 
+omit [TopologicalSpace R] [IsAdicRing I] in
 /-- **The base map of the glued Tate self-product diagonal is a closed topological embedding**
 (EGA I §10.15, route b): it is a topological embedding with closed range. -/
 theorem isClosedEmbedding_tateSelfProductDiagonal_base (hq : q ∈ I) (hI : I.FG) :
@@ -378,6 +393,7 @@ theorem isClosedEmbedding_tateSelfProductDiagonal_base (hq : q ∈ I) (hI : I.FG
   ⟨isEmbedding_tateSelfProductDiagonal_base R I q hq hI,
     isClosed_range_tateSelfProductDiagonal_base R I q hq hI⟩
 
+omit [TopologicalSpace R] [IsAdicRing I] in
 /-- **The mixed-chart restriction of the diagonal is a closed embedding** (issue 424). On the mixed
 chart `(b, ¬b)` the restriction of `Δ.base` to the preimage of the chart is a closed topological
 embedding, immediately from the global closed embedding via

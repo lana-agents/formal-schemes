@@ -1,8 +1,11 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.ChartedSchemeDatum
 import FormalSchemes.LocallyRingedSpaceGlueDesc
 import FormalSchemes.LocallyRingedSpaceRange
-
-set_option linter.style.header false
 
 /-!
 # Mapping out of the glued scheme of a `ChartedSchemeDatum` (EGA I, 10.8)
@@ -132,7 +135,7 @@ theorem specι_desc (k : ∀ i, Spec.locallyRingedSpaceObj (CommRingCat.of (D.C 
 
 /-- **Uniqueness**: two morphisms out of the glued scheme agreeing on every chart are equal. -/
 theorem hom_ext {f g : D.specGlued ⟶ Z} (hfg : ∀ i, D.specι i ≫ f = D.specι i ≫ g) : f = g :=
-  D.specLRSGlueData.hom_ext hfg
+  D.specLRSGlueData.glued_hom_ext hfg
 
 /-! ### Ranges, and the open-immersion criterion -/
 

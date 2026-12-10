@@ -1,8 +1,11 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.AdicOnOpenSectionsPointwise
 import FormalSchemes.TateInvNodeChartAmbient
 import FormalSchemes.TateInvGlobalSections
-
-set_option linter.style.header false
 
 /-!
 # The four legs of the chart condition on the structural image, at an arbitrary open

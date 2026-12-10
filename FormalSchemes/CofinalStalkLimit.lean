@@ -1,9 +1,12 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.StructureSheafStalkAlgebraic
 import FormalSchemes.StructureSheafStalkCofinalTarget
 import FormalSchemes.CofinalAwayToAtPrimeSquare
 import FormalSchemes.CofinalAwayCompletionRestrict
-
-set_option linter.style.header false
 
 /-!
 # `FormalSpectrum.IsStalkLimit` does not depend on the ideal of definition

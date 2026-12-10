@@ -1,7 +1,10 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.AdicSubringPrincipal
 import FormalSchemes.TateInvNodeChartLegContinuous
-
-set_option linter.style.header false
 
 /-!
 # The node chart ring over a principal base ideal: the filtration bridge and finite generation

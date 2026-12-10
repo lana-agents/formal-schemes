@@ -1,8 +1,11 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.ChartSpfHomIndep
 import FormalSchemes.ChartSpfHomOverlap
 import FormalSchemes.ThickeningColimitTarget
-
-set_option linter.style.header false
 
 /-!
 # The chart morphism `Spf R{1/r} ⟶ X`, at a chart that need not be affine
@@ -92,7 +95,6 @@ def chartFamily (n : ℕ) :
   (chartIsoLRS I r hI n).inv ≫ chartInclusion I f hf U r hr n ≫ chartRestrict I f U n ≫ e.hom
 
 omit [TopologicalSpace R] [IsAdicRing I] in
-set_option linter.style.setOption false in
 -- Mixes `Spec (CommRingCat.of _)` (from `chartStep`) with
 -- `Spec.locallyRingedSpaceObj (CommRingCat.of _)` (from `stepChartRestrict`). The two are `rfl`
 -- but not at `instances` transparency; the same accommodation `ThickeningChartSpfHom.lean` makes.
@@ -156,7 +158,6 @@ def chartSpfHomAmbient : locallyRingedSpaceObj (awayCompletionIdeal I r) ⟶ X :
   chartSpfHom I f hf U r hr hI e hY ≫ e.inv ≫ X.ofRestrict U.isOpenEmbedding
 
 omit [TopologicalSpace R] [IsAdicRing I] in
-set_option linter.style.setOption false in
 -- Same mixture of the two spellings of `Spec`; see `chartFamily_step`.
 set_option backward.isDefEq.respectTransparency false in
 /-- **The restriction rule, with the chart eliminated.** Neither `U`, nor `e`, nor `Y` appears on
@@ -187,7 +188,7 @@ theorem chartSpfHomAmbient_uniq (g : locallyRingedSpaceObj (awayCompletionIdeal 
 omit [TopologicalSpace R] [IsAdicRing I] in
 /-- **The image of the chart morphism lies in `U`.** `chartSpfHomAmbient` ends in
 `X.ofRestrict U.isOpenEmbedding`, whose range is `U` by
-`AlgebraicGeometry.LocallyRingedSpace.range_ofRestrict`, and a composite cannot leave the range of
+`AlgebraicGeometry.LocallyRingedSpace.range_ofRestrict'`, and a composite cannot leave the range of
 its last factor. Neither the family nor the compatibility `hf` is used.
 
 Small, and the reason to name it is what it says about the *hypotheses* of EGA I 10.6.10 rather
@@ -199,7 +200,7 @@ theorem range_chartSpfHomAmbient_le :
   have hcomp : chartSpfHomAmbient I f hf U r hr hI e hY =
       (chartSpfHom I f hf U r hr hI e hY ≫ e.inv) ≫ X.ofRestrict U.isOpenEmbedding := by
     rw [chartSpfHomAmbient, Category.assoc]
-  rw [hcomp, ← LocallyRingedSpace.range_ofRestrict X U]
+  rw [hcomp, ← LocallyRingedSpace.range_ofRestrict' X U]
   have hb : ⇑((chartSpfHom I f hf U r hr hI e hY ≫ e.inv) ≫
       X.ofRestrict U.isOpenEmbedding).base =
       ⇑(X.ofRestrict U.isOpenEmbedding).base ∘

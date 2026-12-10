@@ -1,11 +1,9 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.GeneralFibreProductBothAlgebraDataTPrime
-
-set_option linter.style.header false
-set_option linter.style.setOption false
-set_option linter.style.openClassical false
-set_option linter.unusedVariables false
-set_option maxHeartbeats 3200000
-set_option synthInstance.maxHeartbeats 1000000
 
 /-!
 # Away-completion compatibility lemmas for the mixed `bothAlgDataT'_fac` leaves
@@ -33,8 +31,6 @@ open CompletedTensorAwayInterchange
 universe u
 
 namespace AlgebraicGeometry
-
-open scoped Classical
 
 /-! ### The self-multiply bridge (single-ring statement) -/
 

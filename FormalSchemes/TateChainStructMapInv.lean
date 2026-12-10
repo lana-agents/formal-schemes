@@ -1,7 +1,10 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.TateChainStructMap
 import FormalSchemes.TateOverlapInversionIso
-
-set_option linter.style.header false
 
 /-!
 # The geometric adjacent-overlap crux for the corrected 𝔾m-inversion Tate gluing

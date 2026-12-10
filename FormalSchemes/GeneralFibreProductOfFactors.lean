@@ -1,10 +1,10 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.GeneralFibreProductBothExposeXY
 import FormalSchemes.GeneralFibreProductBothAlgebraDataCocycle
-
-set_option linter.style.header false
-set_option linter.style.setOption false
-set_option maxHeartbeats 3200000
-set_option synthInstance.maxHeartbeats 1000000
 
 /-!
 # Assembling `X ×_{Spf R} Y` from two exposed single-factor data
@@ -151,6 +151,8 @@ theorem ofFactors_hf :
             (ofFactors DX DY σX σY hστX hστY hσcX hσcY).gY p p' h :=
   fun _ _ _ => rfl
 
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
 /-- The overlap transitions of `ofFactors` are the `bothAlgData` transitions — the `ht` input to
 `fibreLift`. -/
 theorem ofFactors_ht :

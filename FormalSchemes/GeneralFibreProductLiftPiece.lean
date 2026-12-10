@@ -1,11 +1,11 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.AffineFibreProductLRS
 import FormalSchemes.GeneralFibreProductChartInter
 import FormalSchemes.SpfGammaFunctorial
-
-set_option linter.style.header false
-set_option linter.style.setOption false
-set_option maxHeartbeats 3200000
-set_option synthInstance.maxHeartbeats 1000000
 
 /-!
 # The per-piece uniqueness primitive for the general fibre product `X ×_{Spf R} Y`
@@ -46,6 +46,7 @@ variable {R : Type u} [CommRing R] {I : Ideal R} {hI : I.FG}
 variable [TopologicalSpace R] [IsAdicRing I]
 variable (D : BothChartedFibreDatumXY R I hI)
 
+omit [TopologicalSpace R] [IsAdicRing I] in
 /-- **Per-chart uniqueness primitive.** Let `m₁ m₂ : Z ⟶ X ×_{Spf R} Y` agree after both
 projections. On a single finitely generated affine chart `w : Spf L ⟶ Z`, suppose the restriction
 `w ≫ m₁` of `m₁` factors through the product chart `Spf(A_{P.1} ⊗̂_R B_{P.2})` via

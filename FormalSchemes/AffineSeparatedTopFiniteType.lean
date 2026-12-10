@@ -1,7 +1,10 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.AffineSeparatedScheme
 import FormalSchemes.RelativeTopFiniteType
-
-set_option linter.style.header false
 
 /-!
 # An affine formal scheme of finite type over `Spf R` is separated (EGA I §10.13, §10.15)

@@ -1,9 +1,12 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.IndSchemeColimitEquivLRS
 import FormalSchemes.SpfFullyFaithful
 import FormalSchemes.ThickeningHomExt
 import FormalSchemes.TwoAdicWitness
-
-set_option linter.style.header false
 
 /-!
 # The colimit property of `Spf R` at a **formal-affine** target: what is free and what is not
@@ -144,7 +147,7 @@ neither `B` nor `e` and survive verbatim; the other **eight** carry the target d
 statements, and of those only **four** — `chartSpfHom`, `thickeningMap_comp_chartSpfHom` and the
 two `…Ambient` declarations that go through them — are actually blocked.
 
-* `LocallyRingedSpace.restrictLE` and `restrictLE_comp_ofRestrict`: **verbatim** — they mention no
+* `LocallyRingedSpace.restrictLE'` and `restrictLE_comp_ofRestrict`: **verbatim** — they mention no
   target at all.
 * `chartInclusion`, `chartInclusion_comp_ofRestrict`, `chartStepLRS_comp_chartInclusion`:
   **verbatim** — they are about the *source*'s thickenings.

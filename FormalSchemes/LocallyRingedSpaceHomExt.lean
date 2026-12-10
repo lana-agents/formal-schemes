@@ -1,6 +1,9 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import Mathlib.Geometry.RingedSpace.OpenImmersion
-
-set_option linter.style.header false
 
 /-!
 # Morphisms of locally ringed spaces are determined on an open cover of the source

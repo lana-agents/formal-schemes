@@ -1,10 +1,13 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.OpenFormalSubscheme
 import FormalSchemes.BasicOpenCoverOpenImmersion
 import FormalSchemes.BasicOpenCoverOverBase
 import FormalSchemes.BasicOpenCoverSeparatedScheme
 import FormalSchemes.BasicOpenCoverTopFiniteType
-
-set_option linter.style.header false
 
 /-!
 # The basic-open cover, chart-free: `⋃ D(f_i)` as an open formal subscheme

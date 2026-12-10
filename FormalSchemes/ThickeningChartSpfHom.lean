@@ -1,9 +1,12 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.ThickeningChartAffine
 import FormalSchemes.IndSchemeColimitEquiv
 import FormalSchemes.FormalLineWitness
 import FormalSchemes.TwoAdicDegeneracy
-
-set_option linter.style.header false
 
 /-!
 # Running the affine case on a chart: `Spf R{1/r} ⟶ X` from a compatible family
@@ -70,7 +73,7 @@ what will make two overlapping charts agree.
 
 ## Main definitions
 
-* `AlgebraicGeometry.LocallyRingedSpace.restrictLE`: restricting further along `V ≤ W`. Stated in
+* `AlgebraicGeometry.LocallyRingedSpace.restrictLE'`: restricting further along `V ≤ W`. Stated in
   the `LocallyRingedSpace` namespace, not in `FormalSpectrum` — see the implementation notes of
   `ThickeningChartRestrict.lean` for the rule.
 * `FormalSpectrum.chartInclusion`: `D(r)`'s chart of the `n`-th thickening, included into
@@ -145,18 +148,18 @@ namespace AlgebraicGeometry.LocallyRingedSpace
 It lives in `AlgebraicGeometry.LocallyRingedSpace` rather than in `FormalSpectrum`: its statement
 mentions no ring, no ideal and no spectrum. See `ThickeningChartRestrict.lean`'s implementation
 notes for the rule. -/
-def restrictLE {Y : LocallyRingedSpace.{u}} {V W : Opens Y.toTopCat} (h : V ≤ W) :
+def restrictLE' {Y : LocallyRingedSpace.{u}} {V W : Opens Y.toTopCat} (h : V ≤ W) :
     Y.restrict V.isOpenEmbedding ⟶ Y.restrict W.isOpenEmbedding :=
   LocallyRingedSpace.IsOpenImmersion.lift (Y.ofRestrict W.isOpenEmbedding)
     (Y.ofRestrict V.isOpenEmbedding) (by
-      rw [Y.range_ofRestrict W, Y.range_ofRestrict V]
+      rw [Y.range_ofRestrict' W, Y.range_ofRestrict' V]
       exact h)
 
-/-- **`restrictLE` is a morphism over `Y`**, which is the only property of it anything uses. -/
+/-- **`restrictLE'` is a morphism over `Y`**, which is the only property of it anything uses. -/
 @[reassoc]
 theorem restrictLE_comp_ofRestrict {Y : LocallyRingedSpace.{u}} {V W : Opens Y.toTopCat}
     (h : V ≤ W) :
-    restrictLE h ≫ Y.ofRestrict W.isOpenEmbedding = Y.ofRestrict V.isOpenEmbedding :=
+    restrictLE' h ≫ Y.ofRestrict W.isOpenEmbedding = Y.ofRestrict V.isOpenEmbedding :=
   LocallyRingedSpace.IsOpenImmersion.lift_fac _ _ _
 
 end AlgebraicGeometry.LocallyRingedSpace
@@ -179,7 +182,7 @@ def chartInclusion (n : ℕ) :
         (chartOpen I r n).isOpenEmbedding ⟶
       (Spec.locallyRingedSpaceObj (CommRingCat.of (R ⧸ I ^ (n + 1)))).restrict
         (thickeningChart I f U n).isOpenEmbedding :=
-  LocallyRingedSpace.restrictLE
+  LocallyRingedSpace.restrictLE'
     (Y := Spec.locallyRingedSpaceObj (CommRingCat.of (R ⧸ I ^ (n + 1))))
     (chartOpen_le_thickeningChart I f hf U r hr n)
 
@@ -195,7 +198,6 @@ theorem chartInclusion_comp_ofRestrict (n : ℕ) :
   LocallyRingedSpace.restrictLE_comp_ofRestrict _
 
 omit [TopologicalSpace R] [IsAdicRing I] in
-set_option linter.style.setOption false in
 -- Mixes `Spec (CommRingCat.of _)` (from `chartStep`) with
 -- `Spec.locallyRingedSpaceObj (CommRingCat.of _)` (from `stepChartRestrict`). The two are `rfl`
 -- but not at `instances` transparency, which is the transparency `rw` builds its motive at.
@@ -229,7 +231,6 @@ def chartFamily (n : ℕ) :
   (chartIsoLRS I r hI n).inv ≫ chartInclusion I f hf U r hr n ≫ chartRestrict I f U n ≫ e.hom
 
 omit [TopologicalSpace R] [IsAdicRing I] in
-set_option linter.style.setOption false in
 -- Same mixture of the two spellings of `Spec` as `chartStepLRS_comp_chartInclusion`; see the
 -- implementation notes.
 set_option backward.isDefEq.respectTransparency false in
@@ -291,7 +292,6 @@ def chartSpfHomAmbient : locallyRingedSpaceObj (awayCompletionIdeal I r) ⟶ X :
   chartSpfHom I f hf U r hr hI B e ≫ e.inv ≫ X.ofRestrict U.isOpenEmbedding
 
 omit [TopologicalSpace R] [IsAdicRing I] in
-set_option linter.style.setOption false in
 -- Same mixture of the two spellings of `Spec`; see the implementation notes.
 set_option backward.isDefEq.respectTransparency false in
 /-- **The restriction rule, with the affine chart eliminated.** `chartSpfHomAmbient` restricts on

@@ -1,6 +1,9 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.AffineFibreProduct
-
-set_option linter.style.header false
 
 /-!
 # The diagonal of an affine formal spectrum
@@ -70,7 +73,7 @@ def diagonal (hI : I.FG) :
       locallyRingedSpaceObj (idealOfDefinition R I A A) :=
   fibreLift (le_refl _) (AlgHom.id R A) (AlgHom.id R A) hI
 
-set_option linter.unusedSectionVars false in
+omit [TopologicalSpace R] [IsAdicRing I] in
 /-- The diagonal is a **section of the first projection**: `Δ_{A/R} ≫ pr₁ = 𝟙 (Spf A)`. -/
 theorem diagonal_comp_pr₁ (hI : I.FG) :
     diagonal (A := A) hI ≫ fibrePr₁ (R := R) (A := A) (B := A) =
@@ -78,7 +81,7 @@ theorem diagonal_comp_pr₁ (hI : I.FG) :
   rw [diagonal, fibreLift_comp_pr₁]
   exact locallyRingedSpaceMap_id (I := I.map (algebraMap R A))
 
-set_option linter.unusedSectionVars false in
+omit [TopologicalSpace R] [IsAdicRing I] in
 /-- The diagonal is a **section of the second projection**: `Δ_{A/R} ≫ pr₂ = 𝟙 (Spf A)`. -/
 theorem diagonal_comp_pr₂ (hI : I.FG) :
     diagonal (A := A) hI ≫ fibrePr₂ (R := R) (A := A) (B := A) =

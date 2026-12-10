@@ -1,12 +1,11 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.AwayCongrAlgebraMap
 import FormalSchemes.GeneralSeparatedChartCodiagonalSurjective
 import FormalSchemes.BasicOpenCoverDatum
-
-set_option linter.style.header false
-set_option linter.style.setOption false
-set_option linter.unusedSectionVars false
-set_option maxHeartbeats 3200000
-set_option synthInstance.maxHeartbeats 1000000
 
 /-!
 # A basic-open cover of a formal affine is separated (EGA I §10.15)
@@ -189,6 +188,7 @@ theorem tau_symm_algebraMap (hI : I.FG) (i j : J) (a : A) :
 def chartInvSelf (i : J) : chartAlgebra I f i :=
   algebraMap (Localization.Away (f i)) (chartAlgebra I f i) (IsLocalization.Away.invSelf (f i))
 
+omit [TopologicalSpace R] [IsAdicRing I] in
 /-- `f_i` is inverted in its own chart. -/
 theorem chartInvSelf_mul (i : J) :
     chartInvSelf I f i * algebraMap A (chartAlgebra I f i) (f i) = 1 := by
@@ -208,6 +208,7 @@ def coverCodiagonal (hI : I.FG) (i j : J) (hij : i ≠ j) :
       awayCompletion (I.map (algebraMap R (chartAlgebra I f i))) (overlapElt I f i j) :=
   (datumX I f B hI).chartCodiagonal i j hij
 
+omit [TopologicalSpace R] [IsAdicRing I] in
 /-- `chartCodiagonal_inl` at this datum, in the concrete spelling of the chart algebras. -/
 theorem datumX_chartCodiagonal_inl (hI : I.FG) (i j : J) (hij : i ≠ j)
     (c : chartAlgebra I f i) :
@@ -217,6 +218,7 @@ theorem datumX_chartCodiagonal_inl (hI : I.FG) (i j : J) (hij : i ≠ j)
         (awayCompletion (I.map (algebraMap R (chartAlgebra I f i))) (overlapElt I f i j)) c :=
   (datumX I f B hI).chartCodiagonal_inl i j hij c
 
+omit [TopologicalSpace R] [IsAdicRing I] in
 /-- `chartCodiagonal_inr` at this datum, in the concrete spelling of the chart algebras. -/
 theorem datumX_chartCodiagonal_inr (hI : I.FG) (i j : J) (hij : i ≠ j)
     (c : chartAlgebra I f j) :
@@ -227,6 +229,7 @@ theorem datumX_chartCodiagonal_inr (hI : I.FG) (i j : J) (hij : i ≠ j)
           (awayCompletion (I.map (algebraMap R (chartAlgebra I f j))) (overlapElt I f j i)) c) :=
   (datumX I f B hI).chartCodiagonal_inr i j hij c
 
+omit [TopologicalSpace R] [IsAdicRing I] in
 /-- **The first leg inverts `f_i`**: the `i`-th chart already contains `f_i⁻¹`. -/
 theorem chartCodiagonal_inl_chartInvSelf (hI : I.FG) (i j : J) (hij : i ≠ j) :
     coverCodiagonal I f B hI i j hij
@@ -239,6 +242,7 @@ theorem chartCodiagonal_inl_chartInvSelf (hI : I.FG) (i j : J) (hij : i ≠ j) :
       (awayCompletion (I.map (algebraMap R (chartAlgebra I f i))) (overlapElt I f i j)) (f i),
     ← map_mul, chartInvSelf_mul, map_one]
 
+omit [TopologicalSpace R] [IsAdicRing I] in
 /-- **The second leg inverts `f_j`**: the `j`-th chart contains `f_j⁻¹`, and the transition carries
 it to an inverse of `f_j` read in the `i`-th chart because it fixes the image of `A`
 (`tau_symm_algebraMap`). This is the step that fails for a non-separated datum. -/
@@ -260,6 +264,7 @@ theorem chartCodiagonal_inr_chartInvSelf (hI : I.FG) (i j : J) (hij : i ≠ j) :
   rw [datumX_chartCodiagonal_inr I f B hI i j hij, hfj, ← map_mul, ← map_mul, chartInvSelf_mul,
     map_one, map_one]
 
+omit [TopologicalSpace R] [IsAdicRing I] in
 /-- The image of the overlap element in the overlap chart is the product of the images of `f_i` and
 `f_j`. -/
 theorem algebraMap_overlapElt (i j : J) :
@@ -275,6 +280,7 @@ theorem algebraMap_overlapElt (i j : J) :
     (f i * f j)]
   rfl
 
+omit [TopologicalSpace R] [IsAdicRing I] in
 /-- **The witness.** `inl (f_i⁻¹) · inr (f_j⁻¹)` maps to an inverse of the overlap element: the two
 factors of `g_ij = f_i·f_j` are inverted in the two *different* charts, and that is exactly what the
 two legs of the chart codiagonal supply. -/
@@ -314,6 +320,7 @@ theorem chartCodiagonal_witness_mul_eq_one (hI : I.FG) (i j : J) (hij : i ≠ j)
 
 /-! #### The value -/
 
+omit [TopologicalSpace R] [IsAdicRing I] in
 /-- **The chart codiagonals of the open cover are surjective.** -/
 theorem datumX_chartCodiagonal_surjective (hI : I.FG) (i j : J) (hij : i ≠ j) :
     Function.Surjective ((datumX I f B hI).chartCodiagonal i j hij) :=

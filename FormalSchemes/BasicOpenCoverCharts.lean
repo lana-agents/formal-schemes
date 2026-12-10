@@ -1,10 +1,10 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.AwayCompletionNestedNaturality
 import FormalSchemes.ThreeChartDatum
-
-set_option linter.style.header false
-set_option linter.style.setOption false
-set_option maxHeartbeats 3200000
-set_option synthInstance.maxHeartbeats 1000000
 
 /-!
 # The charts of a basic-open cover of a formal affine, and their overlaps
@@ -250,7 +250,6 @@ theorem awayCongrHom_chartOverlapEquiv' (hI : I.FG) (i j k : J)
       (isUnit_self_mul f i j) (isUnit_self_triple f i k j) (isUnit_mul_triple' f i j k)
       (isUnit_overlapElt_chartHom' I f i j k) _ (chartHom_triple I f i k j)
       (isUnit_overlapElt_mul_right I f i j k) x)
-
 
 end BasicOpenCover
 

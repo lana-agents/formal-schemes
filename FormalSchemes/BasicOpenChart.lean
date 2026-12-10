@@ -1,10 +1,13 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.SpfMap
 import FormalSchemes.Sections
 import FormalSchemes.Completion
 import FormalSchemes.LocalizationQuotient
 import Mathlib.RingTheory.Spectrum.Prime.Topology
-
-set_option linter.style.header false
 
 /-!
 # The affine basic-open chart of a formal spectrum

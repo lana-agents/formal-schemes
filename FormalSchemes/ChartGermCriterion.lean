@@ -1,7 +1,10 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.AdicSectionsRestrictOpen
 import FormalSchemes.SpfGammaBase
-
-set_option linter.style.header false
 
 /-!
 # Germs read on a chart: the prime of the chart decides invertibility

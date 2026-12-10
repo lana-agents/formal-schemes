@@ -1,9 +1,9 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.GeneralFibreProductAffineBase
-
-set_option linter.style.header false
-set_option linter.style.setOption false
-set_option maxHeartbeats 3200000
-set_option synthInstance.maxHeartbeats 1000000
 
 /-!
 # The two-sided general fibre product `X ×_{Spf R} Y` (both factors affine-charted)
@@ -61,7 +61,6 @@ namespace AlgebraicGeometry
 
 /-! ### The two-sided affine-charted fibre-product input datum -/
 
-set_option linter.unusedVariables false in
 /-- **A two-sided affine-charted fibre-product datum over the adic base `(R, I)`.** It packages two
 affine-charted glued formal schemes `X` (charts `Spf A_i`, `i : JX`) and `Y` (charts `Spf B_j`,
 `j : JY`) over `Spf R`, together with the **carried geometric glue** of their fibre product
@@ -95,9 +94,9 @@ structure BothChartedFibreDatum (R : Type u) [CommRing R] (I : Ideal R) (hI : I.
   [commRingB : ∀ j, CommRing (B j)]
   [algebraB : ∀ j, Algebra R (B j)]
   /-- The away element cutting out the overlap of the `i`-th chart of `X` with the `i'`-th. -/
-  gX : ∀ (i i' : JX), A i
+  gX : ∀ i : JX, JX → A i
   /-- The away element cutting out the overlap of the `j`-th chart of `Y` with the `j'`-th. -/
-  gY : ∀ (j j' : JY), B j
+  gY : ∀ j : JY, JY → B j
   /-- The `R`-algebra transition between the two presentations of the double overlap in `X`. -/
   τX : ∀ (i i' : JX), i ≠ i' →
     (awayCompletion (I.map (algebraMap R (A i))) (gX i i') ≃ₐ[R]

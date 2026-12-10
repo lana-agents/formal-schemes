@@ -1,11 +1,10 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.AwayCompletionSurjective
 import FormalSchemes.GeneralSeparatedChartCodiagonal
-
-set_option linter.style.header false
-set_option linter.style.setOption false
-set_option linter.unusedSectionVars false
-set_option maxHeartbeats 3200000
-set_option synthInstance.maxHeartbeats 1000000
 
 /-!
 # Surjectivity of the chart codiagonal of an arbitrary datum (EGA I §10.15)
@@ -92,6 +91,7 @@ variable [TopologicalSpace R] [IsAdicRing I]
 variable {BX : Type u} [CommRing BX] [Algebra R BX]
 variable (DX : AffineChartedFibreDatumX R I hI BX)
 
+omit [TopologicalSpace R] [IsAdicRing I] in
 /-- The chart codiagonal on the first factor is the away-completion map, pointwise. -/
 theorem chartCodiagonal_inl (i j : DX.J) (h : i ≠ j) :
     letI := DX.commRing; letI := DX.algebra
@@ -100,6 +100,7 @@ theorem chartCodiagonal_inl (i j : DX.J) (h : i ≠ j) :
   letI := DX.commRing; letI := DX.algebra
   exact fun c => RingHom.congr_fun (DX.chartCodiagonal_comp_inl i j h) c
 
+omit [TopologicalSpace R] [IsAdicRing I] in
 /-- The chart codiagonal on the second factor is the away-completion map of the `j`-th chart read
 through the datum's transition, pointwise. -/
 theorem chartCodiagonal_inr (i j : DX.J) (h : i ≠ j) :
@@ -110,6 +111,7 @@ theorem chartCodiagonal_inr (i j : DX.J) (h : i ≠ j) :
   letI := DX.commRing; letI := DX.algebra
   exact fun c => RingHom.congr_fun (DX.chartCodiagonal_comp_inr i j h) c
 
+omit [TopologicalSpace R] [IsAdicRing I] in
 /-- The chart codiagonal is a map of `R`-algebras, in the composite spelling the ideal computation
 below consumes. -/
 theorem chartCodiagonal_comp_algebraMap (i j : DX.J) (h : i ≠ j) :
@@ -137,6 +139,7 @@ theorem chartCodiagonal_comp_algebraMap (i j : DX.J) (h : i ≠ j) :
         congrArg (fun ψ => RingHom.comp ψ (algebraMap R (DX.A i)))
           (DX.chartCodiagonal_comp_inl i j h)
 
+omit [TopologicalSpace R] [IsAdicRing I] in
 /-- **The chart codiagonal carries the ideal of definition of `A_i ⊗̂_R A_j` onto that of the
 overlap.** Both are the extension of `I`, and the codiagonal is a map of `R`-algebras. -/
 theorem map_idealOfDefinition_chartCodiagonal (i j : DX.J) (h : i ≠ j) :
@@ -161,6 +164,7 @@ theorem map_idealOfDefinition_chartCodiagonal (i j : DX.J) (h : i ≠ j) :
     _ = awayCompletionIdeal (I.map (algebraMap R (DX.A i))) (DX.g i j) :=
         map_awayCompletionHom _ _
 
+omit [TopologicalSpace R] [IsAdicRing I] in
 /-- **The separatedness criterion, one pair at a time: the chart codiagonal is surjective as soon
 as the inverse of the overlap element is in its image.**
 
@@ -186,6 +190,7 @@ theorem chartCodiagonal_surjective_of_invSelf_mem_range (i j : DX.J) (h : i ≠ 
       DX.chartCodiagonal_inl i j h c⟩)
     hinv
 
+omit [TopologicalSpace R] [IsAdicRing I] in
 /-- **The chart codiagonal is surjective as soon as some element of `A_i ⊗̂_R A_j` maps to an
 inverse of the overlap element `g_ij`.** The practical form of
 `chartCodiagonal_surjective_of_invSelf_mem_range`: inverses are unique, so a witness for the

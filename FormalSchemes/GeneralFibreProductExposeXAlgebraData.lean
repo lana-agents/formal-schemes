@@ -1,11 +1,11 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.BasicOpenChartOverlapLegs
 import FormalSchemes.GeneralFibreProductAlgebraData
 import FormalSchemes.GeneralFibreProductExposeX
-
-set_option linter.style.header false
-set_option linter.style.setOption false
-set_option maxHeartbeats 3200000
-set_option synthInstance.maxHeartbeats 1000000
 
 /-!
 # A smart constructor for `AffineChartedFibreDatumX` from pure algebra data
@@ -384,7 +384,6 @@ def ofAlgebraData
     xt' := xAlgDataT' hI A g σ
     xt_fac := xAlgDataT'_fac hI A g τ σ hστ
     xcocycle := xAlgDataT'_cocycle hI A g σ hσc }
-
 
 /-! ### Rigidity: a datum carrying algebra data is the smart constructor's -/
 

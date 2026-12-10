@@ -1,13 +1,10 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.TateSelfProductDSigma
 import FormalSchemes.TateSelfProductGlueDatum
-
-set_option linter.style.header false
--- The completed-tensor interchange charts range over nested localization/completion towers of the
--- completed tensor product, which are slow for the elaborator and the kernel; raise the budgets
--- (matching `TateSelfProductDSigma.lean`).
-set_option linter.style.setOption false
-set_option maxHeartbeats 3200000
-set_option synthInstance.maxHeartbeats 1000000
 
 /-!
 # The four-chart Tate self-product `GlueData'` cocycle
@@ -107,6 +104,10 @@ theorem mapSpf_triple_eq_id (hI : I.FG)
 
 /-! ### The `σ`-triple identity -/
 
+set_option maxHeartbeats 3200000 in
+-- The completed-tensor interchange charts range over nested localization/completion towers of the
+-- completed tensor product, which are slow for the elaborator and the kernel; raise the budgets
+-- (matching `TateSelfProductDSigma.lean`).
 /-- **The `σ`-triple identity.** For every pairwise-distinct triple `i j k : Bool × Bool` the three
 summand permutations of the cyclic triple compose to the identity of the both-overlap object. Proved
 uniformly by pushing the both-overlap chart through the three naturality squares
@@ -134,6 +135,10 @@ theorem tateSelfProductSigma_triple (hq : q ∈ I) (hI : I.FG) (i j k : Bool × 
 
 /-! ### The cocycle -/
 
+set_option maxHeartbeats 3200000 in
+-- The completed-tensor interchange charts range over nested localization/completion towers of the
+-- completed tensor product, which are slow for the elaborator and the kernel; raise the budgets
+-- (matching `TateSelfProductDSigma.lean`).
 /-- **The four-chart Tate self-product `GlueData'` cocycle.** For every pairwise-distinct triple
 `i j k : Bool × Bool` the three transitions-of-transitions of the cyclic triple compose to the
 identity, matching the `GlueData'.cocycle` field. Obtained by conjugating to the both-overlap

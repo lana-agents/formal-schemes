@@ -1,11 +1,14 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.AdicHausdorff
 import FormalSchemes.FormalScheme
 import Mathlib.RingTheory.AdicCompletion.Completeness
 import Mathlib.RingTheory.AdicCompletion.RingHom
 import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
 import Mathlib.Algebra.MvPolynomial.CommRing
-
-set_option linter.style.header false
 
 /-!
 # Restricted power series and the formal polydisc
@@ -250,7 +253,7 @@ theorem factorPow_comp_evalLevel {m m' : ℕ} (hle : m ≤ m') :
       Ideal.quotientMap_mk]
   rw [key]
   congr 1
-  exact AdicCompletion.factorPow_evalₐ _ hle x
+  exact AdicCompletion.factorPow_evalₐ_apply _ hle x
 
 /-- **Evaluation of restricted power series** (the existence half of the universal property of
 the formal polydisc, Bosch §7): for a complete adic `R`-algebra `S` — complete for an ideal

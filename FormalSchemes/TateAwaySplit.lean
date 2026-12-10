@@ -1,10 +1,11 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.AdicCompletionAwayTrans
 import FormalSchemes.AdicCompletionSplitAway
 import FormalSchemes.TateOverlapDisjoint
-
-set_option linter.style.header false
-set_option linter.style.setOption false
-set_option maxHeartbeats 3200000
 
 /-!
 # The Tate annulus overlap splits: `A{1/(x+y)}^ ≃ₐ[R] A{1/x}^ × A{1/y}^`
@@ -253,6 +254,8 @@ def awaySplitEquiv (hq : q ∈ I) :
       ((AdicCompletion.congrIdeal (awayIdeal_eq_locX R I q)).trans (transEquivX R I q hq).symm)
       ((AdicCompletion.congrIdeal (awayIdeal_eq_locY R I q)).trans (transEquivY R I q hq).symm))
 
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
 /-- **The splitting is the pair of canonical maps on the image of `A`.** This is the computation
 rule a geometric consumer needs: it identifies the two components with the chart maps. -/
 theorem awaySplitEquiv_of (hq : q ∈ I) (a : annulusAlgebra R I q) :

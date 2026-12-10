@@ -1,6 +1,9 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.GlueMorphisms
-
-set_option linter.style.header false
 
 /-!
 # When a morphism glued out of a formal scheme is an open immersion

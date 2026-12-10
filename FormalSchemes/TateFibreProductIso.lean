@@ -1,13 +1,12 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.GeneralSeparatedChartCodiagonal
 import FormalSchemes.TateFibreOverlapTransition
 import FormalSchemes.TateFibreProductHom
 import FormalSchemes.TateSelfProductAdicOverBase
-
-set_option linter.style.header false
-set_option linter.style.setOption false
-set_option linter.unusedSectionVars false
-set_option maxHeartbeats 3200000
-set_option synthInstance.maxHeartbeats 1000000
 
 /-!
 # `𝔈_q ×_{Spf R} 𝔈_q`: the generic fibre product is the hand-built four-chart object
@@ -165,6 +164,7 @@ def glueOut
       congr 1
       exact hk p p' hpp))
 
+omit [TopologicalSpace R] [IsAdicRing I] in
 /-- `glueOut` restricts to `k p` along each glue inclusion. -/
 theorem ι_glueOut
     (hV : letI := D.commRingA; letI := D.algebraA; letI := D.commRingB; letI := D.algebraB
@@ -216,6 +216,7 @@ theorem tateSelfProduct_glue_raw_inv (hq : q ∈ I) (hI : I.FG) {i j : Bool × B
 
 /-! ### The overlap obligation -/
 
+omit [TopologicalSpace R] [IsAdicRing I] [IsNoetherianRing R] in
 /-- The overlap obligation of `Ψ`, at the level of the raw algebra data. -/
 theorem tatePsi_overlap (hq : q ∈ I) (hI : I.FG)
     (p p' : ULift.{u} Bool × ULift.{u} Bool) (h : p ≠ p') :
@@ -248,6 +249,7 @@ def tateFibreProductPsi (hq : q ∈ I) (hI : I.FG) :
     (fun p => (tateSelfProductFormalGlueDataInv R I q hq hI).ι ⟨tateFibreIdx p⟩)
     (tatePsi_overlap R I q hq hI)
 
+omit [TopologicalSpace R] [IsAdicRing I] in
 /-- `Ψ` restricted to the `p`-th product chart is the Tate glue inclusion at `tateFibreIdx p`. -/
 theorem ι_tateFibreProductPsi (hq : q ∈ I) (hI : I.FG)
     (p : ULift.{u} Bool × ULift.{u} Bool) :
@@ -255,9 +257,9 @@ theorem ι_tateFibreProductPsi (hq : q ∈ I) (hI : I.FG)
       (tateSelfProductFormalGlueDataInv R I q hq hI).ι ⟨tateFibreIdx p⟩ :=
   (tateDiagonalDatum R I q B hq hI).ι_glueOut _ _ _ _ _ p
 
-
 /-! ### The base ideal-convention bridge is the chart comparison -/
 
+omit [TopologicalSpace R] [IsAdicRing I] in
 /-- The base ideal-convention bridge is 704's chart comparison isomorphism. -/
 theorem annulusBaseBridge_eq (hI : I.FG) :
     annulusBaseBridge R I q = (tateChartCompIso R I q).hom := by
@@ -267,6 +269,7 @@ theorem annulusBaseBridge_eq (hI : I.FG) :
   rw [annulusBaseBridge, tateChartCompIso, eqToIso.hom,
     FormalSpectrum.locallyRingedSpaceMap_id_eq_eqToHom (annulus_map_eq R I q)]
 
+omit [TopologicalSpace R] [IsAdicRing I] in
 /-- The base bridge cancels the chart comparison of 704. -/
 theorem annulusBaseBridge_comp_tateChartCompUInv (hq : q ∈ I) (hI : I.FG)
     (i : tateModelIdx R I q hq hI) :
@@ -277,9 +280,9 @@ theorem annulusBaseBridge_comp_tateChartCompUInv (hq : q ∈ I) (hI : I.FG)
   rw [annulusBaseBridge_eq R I q hI, tateChartCompUInv]
   exact (tateChartCompIso R I q).hom_inv_id
 
-
 /-! ### The two legs of `Φ`, chartwise -/
 
+omit [TopologicalSpace R] [IsAdicRing I] in
 /-- The first affine projection into the model chart, carried by 704's comparison, is the raw
 `Spf(inl)` into the datum's chart. Stated over a **variable** model index: at a spelled-out index
 the statement is not type-correct at `instances` transparency and `rw` cannot build a motive. -/
@@ -303,6 +306,7 @@ theorem pr₁Chart_comp_ι_tateXGluedInv (hq : q ∈ I) (hI : I.FG) (b : tateMod
       (congrArg (· ≫ (tateCurveExposeXDatum R I q B hq hI).xFormalGlueData.ι
         (tateModelIdxToX B b)) hbridge)
 
+omit [TopologicalSpace R] [IsAdicRing I] in
 /-- The second-projection companion of `pr₁Chart_comp_ι_tateXGluedInv`. -/
 theorem pr₂Chart_comp_ι_tateXGluedInv (hq : q ∈ I) (hI : I.FG) (b : tateModelIdx R I q hq hI) :
     pr₂Chart R I (annulusAlgebra R I q) (annulusAlgebra R I q) ≫
@@ -325,6 +329,7 @@ theorem pr₂Chart_comp_ι_tateXGluedInv (hq : q ∈ I) (hI : I.FG) (b : tateMod
       congrArg (pr₂Chart R I (annulusAlgebra R I q) (annulusAlgebra R I q) ≫ ·)
         (Category.id_comp _)))
 
+omit [TopologicalSpace R] [IsAdicRing I] in
 /-- The `X`-leg of `Φ` restricted to the `c`-th Tate chart. -/
 theorem ι_tateFibreLegX (hq : q ∈ I) (hI : I.FG) (c : ULift.{u} (Bool × Bool)) :
     (tateSelfProductFormalGlueDataInv R I q hq hI).ι c ≫ tateFibreLegX R I q B hq hI =
@@ -340,6 +345,7 @@ theorem ι_tateFibreLegX (hq : q ∈ I) (hI : I.FG) (c : ULift.{u} (Bool × Bool
       (Category.assoc _ _ _).trans
         (pr₁Chart_comp_ι_tateXGluedInv R I q B hq hI ⟨c.down.1⟩)
 
+omit [TopologicalSpace R] [IsAdicRing I] in
 /-- The `Y`-leg of `Φ` restricted to the `c`-th Tate chart. -/
 theorem ι_tateFibreLegY (hq : q ∈ I) (hI : I.FG) (c : ULift.{u} (Bool × Bool)) :
     (tateSelfProductFormalGlueDataInv R I q hq hI).ι c ≫ tateFibreLegY R I q B hq hI =
@@ -356,7 +362,6 @@ theorem ι_tateFibreLegY (hq : q ∈ I) (hI : I.FG) (c : ULift.{u} (Bool × Bool
         ((congrArg (pr₂Chart R I (annulusAlgebra R I q) (annulusAlgebra R I q) ≫ ·)
           (Category.assoc _ _ _)).trans
           (pr₂Chart_comp_ι_tateXGluedInv R I q B hq hI ⟨c.down.2⟩))
-
 
 /-! ### `Φ` on the Tate charts -/
 
@@ -413,7 +418,6 @@ theorem ι_tateFibreProductHom (hq : q ∈ I) (hI : I.FG)
       (ι_tateSelfProductStructMap R I q hq hI c).trans
         (pr₁Chart_comp_annulusStructMap R I q (annulusAlgebra R I q) hI)
 
-
 /-! ### The two round trips -/
 
 /-- `Ψ ≫ Φ = 𝟙` on the general fibre product. -/
@@ -434,7 +438,6 @@ theorem tateFibreProductHom_comp_psi (hq : q ∈ I) (hI : I.FG) :
     (congrArg (· ≫ tateFibreProductPsi R I q B hq hI)
       (ι_tateFibreProductHom R I q B hq hI c)).trans <|
       (ι_tateFibreProductPsi R I q B hq hI (tateProdIdx c)).trans (Category.comp_id _).symm
-
 
 /-! ### The comparison isomorphism -/
 
@@ -468,7 +471,6 @@ theorem forgetToLocallyRingedSpace_map_tateFibreProductIso_inv (hq : q ∈ I) (h
       tateFibreProductHom R I q B hq hI :=
   (Functor.FullyFaithful.ofFullyFaithful
     FormalScheme.forgetToLocallyRingedSpace).map_preimage _
-
 
 /-! ### The characterisations brick 4c consumes -/
 

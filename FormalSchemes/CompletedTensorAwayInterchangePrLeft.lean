@@ -1,10 +1,10 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.CompletedTensorAwayInterchangeSpf
 import FormalSchemes.AffineFibreProduct
-
-set_option linter.style.header false
-set_option linter.style.setOption false
-set_option maxHeartbeats 3200000
-set_option synthInstance.maxHeartbeats 1000000
 
 /-!
 # Naturality of the first projection under the away-localization interchange
@@ -57,6 +57,8 @@ theorem le_comap_awayCompletionHom_base :
   rw [FormalSpectrum.map_algebraMap_awayCompletion_eq]
   exact FormalSpectrum.le_comap_awayCompletionHom (I.map (algebraMap R A)) f
 
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
 /-- **The interchange open immersion followed by the first projection is the localised first
 projection followed by the basic-open chart of `A`.** Composing the away-localization interchange
 chart `Spf((A{1/f}) ⊗̂_R B) ⟶ Spf(A ⊗̂_R B)` with the first fibre-product projection

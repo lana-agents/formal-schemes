@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.AwayChartStructMap
 import FormalSchemes.ClosedImmersion
 import FormalSchemes.CofinalAdicRing
@@ -7,8 +12,6 @@ import FormalSchemes.SpfGammaRoundTrip
 import FormalSchemes.SpfIsoIdealRecovery
 import FormalSchemes.TopFiniteTypeHomComp
 import FormalSchemes.TwoChartBasicOpen
-
-set_option linter.style.header false
 
 /-!
 # EGA I 10.13's composition law at a non-affine target

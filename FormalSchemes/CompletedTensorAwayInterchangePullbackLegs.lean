@@ -1,11 +1,11 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.CompletedTensorAwayInterchangePullback
 import FormalSchemes.PullbackIsoRangeLegs
 import FormalSchemes.CompletedTensorMapSpf
-
-set_option linter.style.header false
-set_option linter.style.setOption false
-set_option maxHeartbeats 3200000
-set_option synthInstance.maxHeartbeats 1000000
 
 /-!
 # The two legs of the interchange triple-overlap isomorphism
@@ -210,6 +210,8 @@ theorem gCHom_map_comp (s t : A) (hI : I.FG)
 
 /-! ### The interchange open immersion as `Spf` of `gCHom` -/
 
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
 /-- The interchange isomorphism's `symm` composed with the structural map `C → C{1/f̄}` is exactly
 the completed-tensor lift `gCHom`. The underlying ring map of `(equiv I f hI).symm` is
 definitionally `backwardHom I f hI`. -/
@@ -222,6 +224,8 @@ theorem interchange_ringHom (f : A) (hI : I.FG) :
   rw [RingHom.comp_apply]
   exact backwardHom_awayCompletionHom I f hI c
 
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
 /-- **The interchange open immersion is `Spf` of `gCHom`.** It equals the morphism of formal
 spectra induced by the completed-tensor lift `gCHom I f hI : C →+* A{1/f} ⊗̂_R B`. -/
 theorem interchangeOpenImmersion_eq_map (f : A) (hI : I.FG) :

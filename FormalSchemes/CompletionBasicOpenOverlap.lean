@@ -1,7 +1,10 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.CompletionBasicOpen
 import FormalSchemes.PullbackRangeLRS
-
-set_option linter.style.header false
 
 /-!
 # The overlap of two affine basic-open formal completions (EGA I, 10.8)

@@ -1,7 +1,10 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.AwayBaseChangeSeparated
 import FormalSchemes.OpenFormalSubscheme
-
-set_option linter.style.header false
 
 /-!
 # A morphism that factors through the basic open of its base has its whole source over it

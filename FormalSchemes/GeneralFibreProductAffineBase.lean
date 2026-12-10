@@ -1,9 +1,9 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.TwoPatchFibreProductObject
-
-set_option linter.style.header false
-set_option linter.style.setOption false
-set_option maxHeartbeats 3200000
-set_option synthInstance.maxHeartbeats 1000000
 
 /-!
 # The general fibre product `X ×_{Spf R} Spf B` of an affine-charted glued `X` over an affine base
@@ -143,7 +143,6 @@ variable (B : Type u) [CommRing B] [Algebra R B]
 
 /-! ### The general affine-charted fibre-product input datum -/
 
-set_option linter.unusedVariables false in
 /-- **A general affine-charted glued `X` over `Spf R`, together with an affine base `Spf B`.**
 This is the input datum for the fibre product `X ×_{Spf R} Spf B`. It records:
 
@@ -169,7 +168,7 @@ structure AffineChartedFibreDatum where
   [commRing : ∀ i, CommRing (A i)]
   [algebra : ∀ i, Algebra R (A i)]
   /-- The away element cutting out the overlap of the `i`-th chart with the `j`-th. -/
-  g : ∀ (i j : J), A i
+  g : ∀ i : J, J → A i
   /-- The `R`-algebra transition `A_i{1/g_ij} ≃ₐ[R] A_j{1/g_ji}` between the two presentations of
   the double overlap. -/
   τ : ∀ (i j : J), i ≠ j →

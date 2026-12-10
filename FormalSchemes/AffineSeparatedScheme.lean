@@ -1,7 +1,10 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.AffineSeparatedValue
 import FormalSchemes.GeneralSeparatedScheme
-
-set_option linter.style.header false
 
 /-!
 # `Spf A` is separated over `Spf R`, as a formal scheme (EGA I §10.15)
@@ -112,6 +115,7 @@ theorem oneChartXStructMapChart :
       locallyRingedSpaceMap I (I.map (algebraMap R A)) (algebraMap R A) Ideal.le_comap_map :=
   rfl
 
+omit [TopologicalSpace R] [IsAdicRing I] in
 /-- **The one-chart gluing isomorphism lies over `Spf R`**, inverse spelling: its inverse followed
 by the glued structural morphism is the structural morphism of `Spf A`.
 
@@ -125,6 +129,7 @@ theorem oneChartXGluedIso_inv_comp_xStructMap :
     (oneChartXGluedIso_inv_toLRSHom hI)).trans
       ((oneChartExposeXDatum R I hI A).ι_xStructMap ⟨⟨⟩⟩)
 
+omit [TopologicalSpace R] [IsAdicRing I] in
 /-- **The one-chart gluing isomorphism lies over `Spf R`**, forward spelling: this is the
 compatibility `FormalScheme.isSeparatedOverSpf_iff` consumes, so it is stated in that shape.
 

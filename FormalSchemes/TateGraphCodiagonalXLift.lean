@@ -1,11 +1,9 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.TateGraphCodiagonalFactor
-
-set_option linter.style.header false
-set_option linter.style.setOption false
-set_option maxHeartbeats 3200000
-set_option synthInstance.maxHeartbeats 1000000
-set_option maxRecDepth 8000
-set_option linter.unusedSectionVars false
 
 /-!
 # The graph lifts through the `x`-localized overlap summands
@@ -41,6 +39,8 @@ together with their `Spf`-level forms `spfGraphLift…` and the geometric factor
 
 * [Grothendieck, *Éléments de géométrie algébrique I*][EGA1], Ch. I, §10.15.
 -/
+
+set_option maxRecDepth 8000
 
 noncomputable section
 
@@ -80,6 +80,7 @@ def graphChartAlgXY (hI : I.FG) :
       annulusOverlapY R I q :=
   (graphChartAlgX R I q).trans (annulusOverlapInversionAlg R I q hI)
 
+omit [TopologicalSpace R] [IsAdicRing I] in
 theorem graphChartAlgXY_algebraMap (hI : I.FG) (a : annulusAlgebra R I q) :
     graphChartAlgXY R I q hI
         (algebraMap (annulusAlgebra R I q)
@@ -142,12 +143,14 @@ def graphLiftAXtoX :
 
 /-! #### Legs -/
 
+omit [TopologicalSpace R] [IsAdicRing I] [IsNoetherianRing R] in
 theorem graphLiftAXtoY_inl (a : annulusAlgebra R I q) :
     graphLiftAXtoY R I q hI (inl R I _ _ a) = locY R I q a := by
   haveI : IsAdicComplete (annulusOverlapIdealY R I q) (annulusOverlapY R I q) :=
     (annulusOverlapY_isAdicRing R I q hI).toIsAdicComplete
   rw [graphLiftAXtoY, lift_inl]
 
+omit [TopologicalSpace R] [IsAdicRing I] [IsNoetherianRing R] in
 theorem graphLiftAXtoY_inr
     (z : awayCompletion (I.map (algebraMap R (annulusAlgebra R I q))) (overlapX R I q)) :
     graphLiftAXtoY R I q hI (inr R I _ _ z) = graphChartAlgXY R I q hI z := by
@@ -156,6 +159,7 @@ theorem graphLiftAXtoY_inr
   rw [graphLiftAXtoY, lift_inr]
   rfl
 
+omit [TopologicalSpace R] [IsAdicRing I] [IsNoetherianRing R] in
 theorem graphLiftXAtoX_inl
     (z : awayCompletion (I.map (algebraMap R (annulusAlgebra R I q))) (overlapX R I q)) :
     graphLiftXAtoX R I q hI (inl R I _ _ z) = graphChartAlgX R I q z := by
@@ -164,12 +168,14 @@ theorem graphLiftXAtoX_inl
   rw [graphLiftXAtoX, lift_inl]
   rfl
 
+omit [TopologicalSpace R] [IsAdicRing I] [IsNoetherianRing R] in
 theorem graphLiftXAtoX_inr (a : annulusAlgebra R I q) :
     graphLiftXAtoX R I q hI (inr R I _ _ a) = invFlipLocX R I q hI a := by
   haveI : IsAdicComplete (annulusOverlapIdeal R I q) (annulusOverlap R I q) :=
     (annulusOverlap_isAdicRing R I q hI).toIsAdicComplete
   rw [graphLiftXAtoX, lift_inr]
 
+omit [TopologicalSpace R] [IsAdicRing I] [IsNoetherianRing R] in
 theorem graphLiftXAtoY_inl
     (z : awayCompletion (I.map (algebraMap R (annulusAlgebra R I q))) (overlapX R I q)) :
     graphLiftXAtoY R I q hI (inl R I _ _ z) = graphChartAlgXY R I q hI z := by
@@ -178,18 +184,21 @@ theorem graphLiftXAtoY_inl
   rw [graphLiftXAtoY, lift_inl]
   rfl
 
+omit [TopologicalSpace R] [IsAdicRing I] [IsNoetherianRing R] in
 theorem graphLiftXAtoY_inr (a : annulusAlgebra R I q) :
     graphLiftXAtoY R I q hI (inr R I _ _ a) = locY R I q a := by
   haveI : IsAdicComplete (annulusOverlapIdealY R I q) (annulusOverlapY R I q) :=
     (annulusOverlapY_isAdicRing R I q hI).toIsAdicComplete
   rw [graphLiftXAtoY, lift_inr]
 
+omit [TopologicalSpace R] [IsAdicRing I] [IsNoetherianRing R] in
 theorem graphLiftAXtoX_inl (a : annulusAlgebra R I q) :
     graphLiftAXtoX R I q hI (inl R I _ _ a) = invFlipLocX R I q hI a := by
   haveI : IsAdicComplete (annulusOverlapIdeal R I q) (annulusOverlap R I q) :=
     (annulusOverlap_isAdicRing R I q hI).toIsAdicComplete
   rw [graphLiftAXtoX, lift_inl]
 
+omit [TopologicalSpace R] [IsAdicRing I] [IsNoetherianRing R] in
 theorem graphLiftAXtoX_inr
     (z : awayCompletion (I.map (algebraMap R (annulusAlgebra R I q))) (overlapX R I q)) :
     graphLiftAXtoX R I q hI (inr R I _ _ z) = graphChartAlgX R I q z := by
@@ -200,6 +209,7 @@ theorem graphLiftAXtoX_inr
 
 /-! #### Continuity -/
 
+omit [TopologicalSpace R] [IsAdicRing I] [IsNoetherianRing R] in
 theorem graphLiftAXtoY_mem_pow (m : ℕ)
     {x : CompletedTensorProduct R I (annulusAlgebra R I q)
       (awayCompletion (I.map (algebraMap R (annulusAlgebra R I q))) (overlapX R I q))}
@@ -210,6 +220,7 @@ theorem graphLiftAXtoY_mem_pow (m : ℕ)
     (annulusOverlapY_isAdicRing R I q hI).toIsAdicComplete
   exact lift_mem_pow _ _ _ _ hI m hx
 
+omit [TopologicalSpace R] [IsAdicRing I] [IsNoetherianRing R] in
 theorem graphLiftXAtoX_mem_pow (m : ℕ)
     {x : CompletedTensorProduct R I
       (awayCompletion (I.map (algebraMap R (annulusAlgebra R I q))) (overlapX R I q))
@@ -222,6 +233,7 @@ theorem graphLiftXAtoX_mem_pow (m : ℕ)
     (annulusOverlap_isAdicRing R I q hI).toIsAdicComplete
   exact lift_mem_pow _ _ _ _ hI m hx
 
+omit [TopologicalSpace R] [IsAdicRing I] [IsNoetherianRing R] in
 theorem graphLiftXAtoY_mem_pow (m : ℕ)
     {x : CompletedTensorProduct R I
       (awayCompletion (I.map (algebraMap R (annulusAlgebra R I q))) (overlapX R I q))
@@ -234,6 +246,7 @@ theorem graphLiftXAtoY_mem_pow (m : ℕ)
     (annulusOverlapY_isAdicRing R I q hI).toIsAdicComplete
   exact lift_mem_pow _ _ _ _ hI m hx
 
+omit [TopologicalSpace R] [IsAdicRing I] [IsNoetherianRing R] in
 theorem graphLiftAXtoX_mem_pow (m : ℕ)
     {x : CompletedTensorProduct R I (annulusAlgebra R I q)
       (awayCompletion (I.map (algebraMap R (annulusAlgebra R I q))) (overlapX R I q))}
@@ -246,18 +259,22 @@ theorem graphLiftAXtoX_mem_pow (m : ℕ)
 
 /-! #### Surjectivity -/
 
+omit [TopologicalSpace R] [IsAdicRing I] [IsNoetherianRing R] in
 theorem graphLiftAXtoY_surjective : Function.Surjective (graphLiftAXtoY R I q hI) := fun e =>
   ⟨inr R I _ _ ((graphChartAlgXY R I q hI).symm e), by
     rw [graphLiftAXtoY_inr]; exact (graphChartAlgXY R I q hI).apply_symm_apply e⟩
 
+omit [TopologicalSpace R] [IsAdicRing I] [IsNoetherianRing R] in
 theorem graphLiftXAtoX_surjective : Function.Surjective (graphLiftXAtoX R I q hI) := fun e =>
   ⟨inl R I _ _ ((graphChartAlgX R I q).symm e), by
     rw [graphLiftXAtoX_inl]; exact (graphChartAlgX R I q).apply_symm_apply e⟩
 
+omit [TopologicalSpace R] [IsAdicRing I] [IsNoetherianRing R] in
 theorem graphLiftXAtoY_surjective : Function.Surjective (graphLiftXAtoY R I q hI) := fun e =>
   ⟨inl R I _ _ ((graphChartAlgXY R I q hI).symm e), by
     rw [graphLiftXAtoY_inl]; exact (graphChartAlgXY R I q hI).apply_symm_apply e⟩
 
+omit [TopologicalSpace R] [IsAdicRing I] [IsNoetherianRing R] in
 theorem graphLiftAXtoX_surjective : Function.Surjective (graphLiftAXtoX R I q hI) := fun e =>
   ⟨inr R I _ _ ((graphChartAlgX R I q).symm e), by
     rw [graphLiftAXtoX_inr]; exact (graphChartAlgX R I q).apply_symm_apply e⟩
@@ -270,6 +287,7 @@ section Factor
 
 variable (hI : I.FG)
 
+omit [IsNoetherianRing R] [TopologicalSpace R] [IsAdicRing I] in
 private theorem graphCodiagX_mem_pow (m : ℕ)
     {x : CompletedTensorProduct R I (annulusAlgebra R I q) (annulusAlgebra R I q)}
     (hx : x ∈ (idealOfDefinition R I (annulusAlgebra R I q) (annulusAlgebra R I q)) ^ m) :
@@ -279,6 +297,7 @@ private theorem graphCodiagX_mem_pow (m : ℕ)
     rw [Ideal.map_pow, map_graphCodiagX_eq]
   exact h.le (Ideal.mem_map_of_mem _ hx)
 
+omit [IsNoetherianRing R] [TopologicalSpace R] [IsAdicRing I] in
 private theorem graphCodiagY_mem_pow (m : ℕ)
     {x : CompletedTensorProduct R I (annulusAlgebra R I q) (annulusAlgebra R I q)}
     (hx : x ∈ (idealOfDefinition R I (annulusAlgebra R I q) (annulusAlgebra R I q)) ^ m) :
@@ -288,6 +307,7 @@ private theorem graphCodiagY_mem_pow (m : ℕ)
     rw [Ideal.map_pow, map_graphCodiagY_eq]
   exact h.le (Ideal.mem_map_of_mem _ hx)
 
+omit [IsNoetherianRing R] [TopologicalSpace R] [IsAdicRing I] in
 /-- **(A)** for the `(false, true)` chart's `dAX` summand: the `y`-side graph codiagonal factors
 through the `x`-summand of the second-factor overlap chart. -/
 theorem graphLiftAXtoY_comp_map :
@@ -298,10 +318,6 @@ theorem graphLiftAXtoY_comp_map :
       graphCodiagY R I q hI := by
   haveI : IsAdicComplete (annulusOverlapIdealY R I q) (annulusOverlapY R I q) :=
     (annulusOverlapY_isAdicRing R I q hI).toIsAdicComplete
-  haveI : IsAdicRing (I.map (algebraMap R (annulusAlgebra R I q))) :=
-    annulus_isAdicRing_map R I q hI
-  haveI : IsAdicComplete (I.map (algebraMap R (annulusAlgebra R I q))) (annulusAlgebra R I q) :=
-    (annulus_isAdicRing_map R I q hI).toIsAdicComplete
   refine hom_ext (annulusOverlapIdealY R I q) hI (fun m x hx => ?_) (fun m x hx => ?_)
     (fun a => ?_) (fun b => ?_)
   · exact graphLiftAXtoY_mem_pow R I q hI m (map_mem_pow hI _ _ m hx)
@@ -310,6 +326,7 @@ theorem graphLiftAXtoY_comp_map :
   · rw [RingHom.comp_apply, map_inr, graphLiftAXtoY_inr, IsScalarTower.coe_toAlgHom',
       graphChartAlgXY_algebraMap, graphCodiagY_inr]
 
+omit [IsNoetherianRing R] [TopologicalSpace R] [IsAdicRing I] in
 /-- **(A)** for the `(false, true)` chart's `dXA` summand: the `x`-side graph codiagonal factors
 through the `x`-summand of the first-factor overlap chart. -/
 theorem graphLiftXAtoX_comp_map :
@@ -321,10 +338,6 @@ theorem graphLiftXAtoX_comp_map :
       graphCodiagX R I q hI := by
   haveI : IsAdicComplete (annulusOverlapIdeal R I q) (annulusOverlap R I q) :=
     (annulusOverlap_isAdicRing R I q hI).toIsAdicComplete
-  haveI : IsAdicRing (I.map (algebraMap R (annulusAlgebra R I q))) :=
-    annulus_isAdicRing_map R I q hI
-  haveI : IsAdicComplete (I.map (algebraMap R (annulusAlgebra R I q))) (annulusAlgebra R I q) :=
-    (annulus_isAdicRing_map R I q hI).toIsAdicComplete
   refine hom_ext (annulusOverlapIdeal R I q) hI (fun m x hx => ?_) (fun m x hx => ?_)
     (fun a => ?_) (fun b => ?_)
   · exact graphLiftXAtoX_mem_pow R I q hI m (map_mem_pow hI _ _ m hx)
@@ -335,6 +348,7 @@ theorem graphLiftXAtoX_comp_map :
   · rw [RingHom.comp_apply, map_inr, AlgHom.id_apply, graphLiftXAtoX_inr, invFlipLocX_apply,
       graphCodiagX_inr]
 
+omit [IsNoetherianRing R] [TopologicalSpace R] [IsAdicRing I] in
 /-- **(A)** for the `(true, false)` chart's `dXA` summand. -/
 theorem graphLiftXAtoY_comp_map :
     (graphLiftXAtoY R I q hI).comp
@@ -347,10 +361,6 @@ theorem graphLiftXAtoY_comp_map :
           (B := annulusAlgebra R I q) hI) := by
   haveI : IsAdicComplete (annulusOverlapIdealY R I q) (annulusOverlapY R I q) :=
     (annulusOverlapY_isAdicRing R I q hI).toIsAdicComplete
-  haveI : IsAdicRing (I.map (algebraMap R (annulusAlgebra R I q))) :=
-    annulus_isAdicRing_map R I q hI
-  haveI : IsAdicComplete (I.map (algebraMap R (annulusAlgebra R I q))) (annulusAlgebra R I q) :=
-    (annulus_isAdicRing_map R I q hI).toIsAdicComplete
   refine hom_ext (annulusOverlapIdealY R I q) hI (fun m x hx => ?_) (fun m x hx => ?_)
     (fun a => ?_) (fun b => ?_)
   · exact graphLiftXAtoY_mem_pow R I q hI m (map_mem_pow hI _ _ m hx)
@@ -360,6 +370,7 @@ theorem graphLiftXAtoY_comp_map :
   · rw [RingHom.comp_apply, map_inr, AlgHom.id_apply, graphLiftXAtoY_inr, RingHom.comp_apply,
       commHom_inr, graphCodiagY_inl]
 
+omit [IsNoetherianRing R] [TopologicalSpace R] [IsAdicRing I] in
 /-- **(A)** for the `(true, false)` chart's `dAX` summand. -/
 theorem graphLiftAXtoX_comp_map :
     (graphLiftAXtoX R I q hI).comp
@@ -371,10 +382,6 @@ theorem graphLiftAXtoX_comp_map :
           (B := annulusAlgebra R I q) hI) := by
   haveI : IsAdicComplete (annulusOverlapIdeal R I q) (annulusOverlap R I q) :=
     (annulusOverlap_isAdicRing R I q hI).toIsAdicComplete
-  haveI : IsAdicRing (I.map (algebraMap R (annulusAlgebra R I q))) :=
-    annulus_isAdicRing_map R I q hI
-  haveI : IsAdicComplete (I.map (algebraMap R (annulusAlgebra R I q))) (annulusAlgebra R I q) :=
-    (annulus_isAdicRing_map R I q hI).toIsAdicComplete
   refine hom_ext (annulusOverlapIdeal R I q) hI (fun m x hx => ?_) (fun m x hx => ?_)
     (fun a => ?_) (fun b => ?_)
   · exact graphLiftAXtoX_mem_pow R I q hI m (map_mem_pow hI _ _ m hx)
@@ -479,6 +486,7 @@ def spfGraphLiftAXtoX (hI : I.FG) :
     have h := graphLiftAXtoX_mem_pow R I q hI 1 (by rwa [pow_one])
     rwa [pow_one] at h)
 
+omit [IsNoetherianRing R] [TopologicalSpace R] [IsAdicRing I] in
 /-- **(A)** at the `(false, true)` chart's `dAX` summand. -/
 theorem spfGraphCodiagY_eq_ft_dAX (hI : I.FG) :
     haveI : IsAdicRing (annulusOverlapIdealY R I q) := annulusOverlapY_isAdicRing R I q hI
@@ -512,6 +520,9 @@ theorem spfGraphCodiagY_eq_ft_dAX (hI : I.FG) :
   exact FormalSpectrum.locallyRingedSpaceMap_congr _ _ _ _ _ _
     (graphLiftAXtoY_comp_map R I q hI).symm
 
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
+omit [IsNoetherianRing R] [TopologicalSpace R] [IsAdicRing I] in
 /-- **(A)** at the `(false, true)` chart's `dXA` summand. -/
 theorem spfGraphCodiagX_eq_ft_dXA (hI : I.FG) :
     haveI : IsAdicRing (annulusOverlapIdeal R I q) := annulusOverlap_isAdicRing R I q hI
@@ -545,6 +556,9 @@ theorem spfGraphCodiagX_eq_ft_dXA (hI : I.FG) :
   exact FormalSpectrum.locallyRingedSpaceMap_congr _ _ _ _ _ _
     (graphLiftXAtoX_comp_map R I q hI).symm
 
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
+omit [IsNoetherianRing R] [TopologicalSpace R] [IsAdicRing I] in
 /-- **(A)** at the `(true, false)` chart's `dXA` summand. -/
 theorem spfGraphCodiagYComm_eq_tf_dXA (hI : I.FG) :
     haveI : IsAdicRing (annulusOverlapIdealY R I q) := annulusOverlapY_isAdicRing R I q hI
@@ -580,6 +594,9 @@ theorem spfGraphCodiagYComm_eq_tf_dXA (hI : I.FG) :
   exact FormalSpectrum.locallyRingedSpaceMap_congr _ _ _ _ _ _
     (graphLiftXAtoY_comp_map R I q hI).symm
 
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
+omit [IsNoetherianRing R] [TopologicalSpace R] [IsAdicRing I] in
 /-- **(A)** at the `(true, false)` chart's `dAX` summand. -/
 theorem spfGraphCodiagXComm_eq_tf_dAX (hI : I.FG) :
     haveI : IsAdicRing (annulusOverlapIdeal R I q) := annulusOverlap_isAdicRing R I q hI

@@ -1,7 +1,10 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.AwayCompletionUniversal
 import FormalSchemes.GeneralFibreProductExposeXIdealCongr
-
-set_option linter.style.header false
 
 /-!
 # The base change of a charted `X` along a tower, and along `R → R{1/f}`

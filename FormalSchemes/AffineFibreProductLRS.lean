@@ -1,7 +1,10 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.AffineFibreProductUniqueness
 import FormalSchemes.SpfGammaRoundTrip
-
-set_option linter.style.header false
 
 /-!
 # Full locally-ringed-space uniqueness for the affine fibre product
@@ -61,6 +64,7 @@ variable [TopologicalSpace (CompletedTensorProduct R I A B)]
   [IsAdicRing (idealOfDefinition R I A B)]
 variable {S : Type u} [CommRing S] [TopologicalSpace S] {L : Ideal S} [IsAdicRing L]
 
+omit [TopologicalSpace R] [IsAdicRing I] in
 /-- **Full locally-ringed-space uniqueness of the fibre-product mediating morphism** (EGA I 10.7,
 for affine-formal-spectrum sources). Two *arbitrary* morphisms of locally ringed spaces
 `f₁, f₂ : Spf S ⟶ Spf (A ⊗̂_R B)` with continuous global-sections maps
@@ -92,6 +96,7 @@ section Characterisation
 
 variable [Algebra R S]
 
+omit [TopologicalSpace R] [IsAdicRing I] in
 /-- **`fibreLift` is the unique mediating morphism**, now among *all* locally-ringed-space morphisms
 from `Spf S` with continuous global-sections map. Given `R`-algebra maps `f : A →ₐ[R] S`,
 `g : B →ₐ[R] S` (into a complete adic `R`-algebra `S` with `I·S ≤ L`), any morphism `m : Spf S ⟶

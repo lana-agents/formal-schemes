@@ -1,9 +1,12 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.CofinalStructMap
 import FormalSchemes.CompletionToSpec
 import FormalSchemes.SpfDiscrete
 import FormalSchemes.SpfTargetColimit
-
-set_option linter.style.header false
 
 /-!
 # The `Spf`-target colimit property at an affine target (EGA I, 10.6.7), issue 62m goal 2

@@ -1,8 +1,11 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.EmptyLocallyRingedSpace
 import FormalSchemes.IndSchemeColimitEquivLRS
 import FormalSchemes.IndSchemeFamilyLimit
-
-set_option linter.style.header false
 
 /-!
 # The `limit` form of the colimit property, for a general target (EGA I, 10.6.7)

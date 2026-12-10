@@ -1,17 +1,12 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.GeneralSeparatedRange
 import FormalSchemes.GeneralFibreProductBaseChange
 import FormalSchemes.GeneralFibreProductExposeXIdealCongr
 import FormalSchemes.GeneralFibreProductLiftUniqueAdic
-
-set_option linter.style.header false
--- This file carries six per-declaration `set_option`s, three heartbeat raises and three
--- `backward.isDefEq.respectTransparency false`, on
--- `AlgebraicGeometry.BothChartedFibreDatumXY.baseChange_comp_pr₁`, on
--- `AlgebraicGeometry.BothChartedFibreDatumXY.baseChange_comp_pr₂` and on
--- `AlgebraicGeometry.BothChartedFibreDatumXY.diagonal'_comp_baseChange`; the measurement behind
--- them is commented at each. The line below is what keeps the style linter quiet about those six,
--- and it is named here so that disabling the linter is itself visible rather than silent.
-set_option linter.style.setOption false
 
 /-!
 # Separatedness descends along the base change of the diagonal (EGA I §10.15)
@@ -682,7 +677,6 @@ theorem xGlued_diagonalDatum_ofAlgebraData_congr
     (AffineChartedFibreDatumX.ofAlgebraData_xGlued_congr (B := BX) (B' := BX') hI hI' A g
       τ τ_symm σ hστ hσc τ' τ'_symm σ' hστ' hσc' hK hτ hσ)
 
-omit [TopologicalSpace R] [IsAdicRing I] [TopologicalSpace R'] [IsAdicRing I'] in
 set_option maxHeartbeats 400000 in
 -- A raised limit, and the measurement behind it. The statements below compose a morphism written
 -- at `AlgebraicGeometry.DoubleChartGlue` with one written at
@@ -699,6 +693,7 @@ set_option maxHeartbeats 400000 in
 -- in the datum vocabulary at a literal
 -- `AlgebraicGeometry.AffineChartedFibreDatumX.ofAlgebraData` pair is issue 2074's instance wall.
 set_option backward.isDefEq.respectTransparency false in
+omit [TopologicalSpace R] [IsAdicRing I] [TopologicalSpace R'] [IsAdicRing I'] in
 /-- **The glued base change commutes with the first projection.** At one chart family `A`, one away
 family `g` and two adic bases whose induced ideal families agree, the comparison
 `AlgebraicGeometry.DoubleChartGlue.baseChange` followed by the first projection of the `(R, I)`
@@ -772,7 +767,6 @@ theorem baseChange_comp_pr₁ (hII' : I.map (algebraMap R R') = I')
       (AffineChartedFibreDatumX.xAlgDataT'_heq hI hI' A g hK hσ) p.1
   rw [← Category.assoc, hchart, Category.assoc, hxι]
 
-omit [TopologicalSpace R] [IsAdicRing I] [TopologicalSpace R'] [IsAdicRing I'] in
 set_option maxHeartbeats 400000 in
 -- A raised limit, and the measurement behind it. The statements below compose a morphism written
 -- at `AlgebraicGeometry.DoubleChartGlue` with one written at
@@ -789,6 +783,7 @@ set_option maxHeartbeats 400000 in
 -- in the datum vocabulary at a literal
 -- `AlgebraicGeometry.AffineChartedFibreDatumX.ofAlgebraData` pair is issue 2074's instance wall.
 set_option backward.isDefEq.respectTransparency false in
+omit [TopologicalSpace R] [IsAdicRing I] [TopologicalSpace R'] [IsAdicRing I'] in
 /-- **The glued base change commutes with the second projection**, by the same chartwise argument
 as `AlgebraicGeometry.BothChartedFibreDatumXY.baseChange_comp_pr₁` on the other side of the tensor,
 over `AlgebraicGeometry.DoubleChartGlue.chartBaseChange_comp_inr`.
