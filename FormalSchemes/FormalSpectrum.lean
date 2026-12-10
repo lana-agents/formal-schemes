@@ -1,9 +1,12 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.AdicRing
 import Mathlib.RingTheory.Spectrum.Prime.Homeomorph
 import Mathlib.RingTheory.Spectrum.Prime.Topology
 import Mathlib.Topology.Spectral.Basic
-
-set_option linter.style.header false
 
 /-!
 # The formal spectrum of an adic ring

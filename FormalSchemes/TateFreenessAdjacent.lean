@@ -1,8 +1,11 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.TateFreeness
 import FormalSchemes.GlueDataImageInter
 import FormalSchemes.AnnulusOverlapProper
-
-set_option linter.style.header false
 
 /-!
 # Full freeness of the `q^ℤ`-period action on the formal Tate chain

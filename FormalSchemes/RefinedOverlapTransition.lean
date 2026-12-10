@@ -1,11 +1,14 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.AwayBaseChangeTopFiniteType
 import FormalSchemes.AwayCompletionAlgHomBasicOpen
 import FormalSchemes.AwayCompletionCongrEquiv
 import FormalSchemes.AwayCompletionUniversal
 import FormalSchemes.CompletedTensorAwayInterchangePullbackLegs
 import FormalSchemes.RefinedOverlapRestrict
-
-set_option linter.style.header false
 
 /-!
 # The refined overlap's cross-chart transition and its triple-overlap equivalence

@@ -1,9 +1,12 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.GeneralSeparatedScheme
 import FormalSchemes.TateSeparatedTopFiniteType
 import FormalSchemes.TateSeparatedValue
 import FormalSchemes.TateTopFiniteType
-
-set_option linter.style.header false
 
 /-!
 # `𝔈_q` is a separated formal scheme over `Spf R` — with no chart data in the statement

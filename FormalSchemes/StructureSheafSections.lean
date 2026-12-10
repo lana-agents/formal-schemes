@@ -1,8 +1,11 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.StructureSheaf
 import Mathlib.CategoryTheory.Limits.Preserves.Limits
 import Mathlib.CategoryTheory.Limits.FunctorCategory.Basic
-
-set_option linter.style.header false
 
 /-!
 # Sections of the structure sheaf of the formal spectrum

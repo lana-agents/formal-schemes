@@ -1,8 +1,11 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.CofinalCompletion
 import FormalSchemes.CofinalIdeal
 import FormalSchemes.RestrictedPowerSeries
-
-set_option linter.style.header false
 
 /-!
 # The cofinality isomorphism is an algebra isomorphism, and restricted power series only see the

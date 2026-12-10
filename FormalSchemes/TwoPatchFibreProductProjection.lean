@@ -1,12 +1,12 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.TwoPatchFibreProductObject
 import FormalSchemes.CompletedTensorAwayInterchangePr
 import FormalSchemes.CompletedTensorMapSpfPr
 import FormalSchemes.GlueMorphisms
-
-set_option linter.style.header false
-set_option linter.style.setOption false
-set_option maxHeartbeats 3200000
-set_option synthInstance.maxHeartbeats 1000000
 
 /-!
 # The second projection of the two-patch fibre product `X ×_{Spf R} Spf B`
@@ -110,6 +110,8 @@ def pr₂Chart (A : Type u) [CommRing A] [Algebra R A] :
     (CompletedTensorProduct.idealOfDefinition R I A B)
     (CompletedTensorProduct.inr R I A B).toRingHom CompletedTensorProduct.inr_isAdicHom.le_comap
 
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
 /-- **The double-overlap compatibility square of the second projection.** The `x`-overlap chart
 followed by the second projection equals the base-changed transition `t.hom` followed by the
 `y`-overlap chart and the second projection — the datum `glueMorphisms` consumes to define `pr₂`

@@ -1,11 +1,11 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.TateSelfProductTPrimeSummandIdentify
 import FormalSchemes.TateSelfProductSummandNaturality
 import FormalSchemes.TateSelfProductSwapNaturality
-
-set_option linter.style.header false
-set_option linter.style.setOption false
-set_option maxHeartbeats 3200000
-set_option synthInstance.maxHeartbeats 1000000
 
 /-!
 # Identifying the conjugated self-map `t'` with the explicit summand permutation
@@ -108,6 +108,8 @@ theorem tateSelfProductSigma_hom_comp_bothChart (hI : I.FG) (i j k : Bool × Boo
       | exact tateSelfProductSwapSecondTransition_naturality R I q hI
       | exact tateSelfProductBothTransition_naturality R I q hI
 
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
 /-- **The identification of the conjugated self-map with the summand permutation.** For every
 pairwise-distinct triple `i j k : Bool × Bool` the conjugated self-map `tateSelfProductD i j k` of
 the both-overlap object equals the `hom` leg of the explicit summand permutation

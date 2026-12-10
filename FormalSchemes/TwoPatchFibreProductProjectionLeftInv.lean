@@ -1,10 +1,10 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.TwoPatchFibreProductProjectionLeft
 import FormalSchemes.TateChartTransitionInvAlgEq
-
-set_option linter.style.header false
-set_option linter.style.setOption false
-set_option maxHeartbeats 3200000
-set_option synthInstance.maxHeartbeats 1000000
 
 /-!
 # The `y`-side bridge square for the 𝔾m-inversion two-patch first projection
@@ -53,6 +53,8 @@ theorem annulusFibreChartTransitionInvAlg_symm_toRingHom (hI : I.FG) :
   rw [annulusFibreChartTransitionInvAlg, AlgEquiv.symm_trans_eq, AlgEquiv.symm_trans_eq,
     AlgEquiv.symm_symm, algEquiv_trans_toRingHom, algEquiv_trans_toRingHom]
 
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
 /-- **The base-changed inversion transition, followed by the `y`-first-projection into the target
 convention, factors through the annulus inversion chart transition and the `y`-overlap chart.** The
 inversion analogue of `spfESymm_comp_spfAwayY_comp_baseBridge`. -/

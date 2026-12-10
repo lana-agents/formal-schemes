@@ -1,7 +1,10 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.ActionQuotientTop
 import FormalSchemes.TateQuotientColimit
-
-set_option linter.style.header false
 
 /-!
 # The underlying space of the quotient of a locally ringed space is the orbit space

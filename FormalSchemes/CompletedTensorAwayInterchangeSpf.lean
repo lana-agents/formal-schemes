@@ -1,14 +1,12 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.CompletedTensorAwayInterchange
 import FormalSchemes.BasicOpenImmersionLRS
 import FormalSchemes.AdicMorphism
 import FormalSchemes.SpfRingEquivIso
-
-set_option linter.style.header false
--- The formal-spectrum morphisms range over the nested localization/completion towers of the
--- completed tensor product, which are slow for the elaborator and the kernel; raise the budgets.
-set_option linter.style.setOption false
-set_option maxHeartbeats 1600000
-set_option synthInstance.maxHeartbeats 1000000
 
 /-!
 # The geometric completed-tensor / away-localization interchange
@@ -76,6 +74,9 @@ variable (f : A)
 transport are recorded here, so that each induces a morphism of formal spectra via
 `FormalSpectrum.locallyRingedSpaceMap`. -/
 
+set_option maxHeartbeats 1600000 in
+-- The formal-spectrum morphisms range over the nested localization/completion towers of the
+-- completed tensor product, which are slow for the elaborator and the kernel; raise the budgets.
 /-- The interchange isomorphism is an **adic homomorphism** `IL → IT`: it carries the ideal of
 definition of `L = (A{1/f}) ⊗̂_R B` onto that of `T = C{1/f̄}`. This is just
 `equiv_map_idealOfDefinition` read through the definition of `IsAdicHom`. -/
@@ -97,6 +98,11 @@ theorem isAdicHom_equiv (hI : I.FG) :
 
 /-! ### The induced isomorphism of formal spectra -/
 
+set_option maxHeartbeats 1600000 in
+-- The formal-spectrum morphisms range over the nested localization/completion towers of the
+-- completed tensor product, which are slow for the elaborator and the kernel; raise the budgets.
+set_option synthInstance.maxHeartbeats 1000000 in
+-- Instance synthesis here exceeds the default synthInstance heartbeat budget.
 /-- **The interchange isomorphism of affine formal spectra** `Spf IL ≅ Spf IT`, induced by the ring
 isomorphism `equiv` via the abstract construction `FormalSpectrum.isoOfAdicRingEquiv` applied to the
 adic homomorphism `isAdicHom_equiv`. -/

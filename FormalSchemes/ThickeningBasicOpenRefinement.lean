@@ -1,6 +1,9 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.ThickeningCoverPullback
-
-set_option linter.style.header false
 
 /-!
 # Refining the pulled-back cover by basic opens (EGA I, 10.6.10)
@@ -43,8 +46,8 @@ is pure topology; the sheaf-theoretic half starts after it.
 `↑(basicOpen I r) = v` with the coercion on the left, against which `▸` fails — *"invalid `▸`
 notation … does not contain the expected result type on either the left or the right hand side"*.
 `subst` closes the gap, after which the `Set`-level membership and inclusion satisfy the
-`Opens`-level goals definitionally. There is no transparency question here and this file sets no
-options beyond the header linter.
+`Opens`-level goals definitionally. There is no transparency question here, and this file sets
+no options at all.
 
 ## References
 

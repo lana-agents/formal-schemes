@@ -1,8 +1,11 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.CountableLocalization
 import FormalSchemes.StructureSheafStalkPowerSeriesGeneric
 import Mathlib.Data.Nat.Prime.Int
-
-set_option linter.style.header false
 
 /-!
 # The criterion at `(X) ⊆ R⟦X⟧`: the two rings, two generic points, and the half characterised
@@ -614,7 +617,7 @@ theorem bijective_mapCompletion_of_bijective_quotientMap (f : R →+* S) (hf : I
       intro m n hmn
       refine (hlev m (hc m)).1 ?_
       have h1 : Ideal.quotientMap (J ^ m) f (hc m) (evalₐ I m (a n)) = evalₐ J m y := by
-        rw [← factorPow_evalₐ I hmn (a n), ← hsq hmn, hay n, hcy n, factorPow_evalₐ]
+        rw [← factorPow_evalₐ_apply I hmn (a n), ← hsq hmn, hay n, hcy n, factorPow_evalₐ_apply]
       have h2 : Ideal.quotientMap (J ^ m) f (hc m) (evalₐ I m (a m)) = evalₐ J m y := by
         rw [hay m, hcy m]
       rw [h1, h2]

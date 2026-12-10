@@ -1,9 +1,12 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.AnnulusSpecialFibre
 import FormalSchemes.TateInvPeriodNotDiscontinuous
 import FormalSchemes.TateChartTransitionInvAlgEq
 import FormalSchemes.TateGraphCodiagonalBridge
-
-set_option linter.style.header false
 
 /-!
 # The node of the Tate annulus, and the answer for the period-`q` shift

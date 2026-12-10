@@ -1,11 +1,9 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.CompletionNestedBasicOpen
-
-set_option linter.style.header false
--- The formal-spectrum morphisms range over the nested localization/completion towers of the
--- completed tensor product, which are slow for the elaborator and the kernel; raise the budgets.
-set_option linter.style.setOption false
-set_option maxHeartbeats 1600000
-set_option synthInstance.maxHeartbeats 1000000
 
 /-!
 # The geometric completed-tensor / away-localization interchange, second factor

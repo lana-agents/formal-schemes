@@ -1,7 +1,10 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.TateActionInv
 import FormalSchemes.TateCurveModel
-
-set_option linter.style.header false
 
 /-!
 # The Tate curve model as the quotient `𝔈_q = T_inv / ⟨σ²⟩`

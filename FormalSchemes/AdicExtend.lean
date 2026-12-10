@@ -1,9 +1,12 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.AdicCompletionLimit
 import FormalSchemes.AdicHausdorff
 import Mathlib.RingTheory.AdicCompletion.Completeness
 import Mathlib.RingTheory.AdicCompletion.RingHom
-
-set_option linter.style.header false
 
 /-!
 # Continuous extension of ring homomorphisms to adic completions
@@ -66,7 +69,7 @@ theorem factorPow_comp_extendLevel {m m' : ℕ} (hle : m ≤ m') :
       Ideal.quotientMap_mk]
   rw [key]
   congr 1
-  exact AdicCompletion.factorPow_evalₐ K hle x
+  exact AdicCompletion.factorPow_evalₐ_apply K hle x
 
 /-- **Continuous extension to the completion**: a ring homomorphism into an `L`-adically
 complete ring carrying `K ^ m` into `L ^ m` for every `m` extends to the `K`-adic

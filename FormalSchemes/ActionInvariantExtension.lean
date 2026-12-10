@@ -1,8 +1,11 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.ActionTranslates
 import FormalSchemes.ActionQuotientInvariantSections
 import FormalSchemes.DisjointGluing
-
-set_option linter.style.header false
 
 /-!
 # The invariant extension of a section from a separating open

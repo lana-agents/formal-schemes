@@ -1,13 +1,12 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.TateSelfProductTransitionInv
 import FormalSchemes.TateSelfProductTPrimeSummandIdentify
 import FormalSchemes.CompletedTensorAwayInterchangeMixedPullback
 import FormalSchemes.CompletedTensorAwayInterchangeBothPullback
-
-set_option linter.style.header false
-set_option linter.style.setOption false
-set_option linter.unusedSimpArgs false
-set_option maxHeartbeats 3200000
-set_option synthInstance.maxHeartbeats 1000000
 
 /-!
 # The 𝔾m-inversion self-product cocycle payload `tateSelfProductD_eq_sigma_inv`
@@ -131,6 +130,8 @@ The inversion transitions have the same per-factor `refl` shape as the swap ones
 projection-naturality proofs transfer mechanically. Only the transition-dependent lemmas are
 re-derived; the set-theoretic saturation helpers are reused verbatim. -/
 
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
 /-- **First-factor inversion transition naturality over the second projection**, base-changed form.
 The inversion analogue of `twoPatchFibreProduct_pr₂_naturality`; identical proof with
 `annulusFibreChartTransitionInvAlg` in place of `annulusFibreChartTransitionAlg`. -/
@@ -181,6 +182,8 @@ theorem firstTransitionInv_comp_secondProj (hI : I.FG) :
       coprod.inl_desc_assoc, coprod.inr_desc_assoc, Category.assoc]
     exact (twoPatchFibreProduct_pr₂_naturality_inv' R I q (annulusAlgebra R I q) hI).symm
 
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
 /-- **First shape (inversion).** The inversion analogue of
 `tateSelfProductFirstTransition_image_subset`. -/
 theorem tateSelfProductFirstTransitionInv_image_subset (hI : I.FG) :
@@ -201,6 +204,8 @@ theorem tateSelfProductFirstTransitionInv_image_subset (hI : I.FG) :
     rw [firstTransitionInv_comp_secondProj R I q hI]
   simpa only [LocallyRingedSpace.comp_base, TopCat.coe_comp] using h1
 
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
 /-- **Both shape (inversion).** The inversion analogue of
 `tateSelfProductBothTransition_image_subset`; the transition never enters (target region is `univ`).
 -/
@@ -218,6 +223,8 @@ theorem tateSelfProductBothTransitionInv_image_subset (hI : I.FG) :
   rw [huniv]
   exact Set.subset_univ _
 
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
 /-- **Second-factor inversion transition naturality over the first projection**, per-summand form.
 The inversion analogue of `rightInterchange_pr₁_naturality`. -/
 theorem rightInterchange_pr₁_naturality_inv (hI : I.FG) :
@@ -269,6 +276,8 @@ theorem rightTransitionInv_comp_firstProj (hI : I.FG) :
       coprod.inl_desc_assoc, coprod.inr_desc_assoc, Category.assoc]
     exact (rightInterchange_pr₁_naturality_inv' R I q hI).symm
 
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
 /-- **Right shape (inversion).** The inversion analogue of
 `tateSelfProductRightTransition_image_subset`. -/
 theorem tateSelfProductRightTransitionInv_image_subset (hI : I.FG) :
@@ -287,6 +296,8 @@ theorem tateSelfProductRightTransitionInv_image_subset (hI : I.FG) :
     rw [rightTransitionInv_comp_firstProj R I q hI]
   simpa only [LocallyRingedSpace.comp_base, TopCat.coe_comp] using h1
 
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
 /-- **First shape, swapped ordering (inversion).** Analogue of
 `tateSelfProductFirstTransition_image_subset'`. -/
 theorem tateSelfProductFirstTransitionInv_image_subset' (hI : I.FG) :
@@ -311,6 +322,8 @@ theorem tateSelfProductFirstTransitionInv_image_subset' (hI : I.FG) :
     _ = ⇑(firstFactorOverlapChart R I q hI).base ⁻¹'
           Set.range (secondFactorOverlapChart R I q hI).base := hset
 
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
 /-- **Right shape, swapped ordering (inversion).** Analogue of
 `tateSelfProductRightTransition_image_subset'`. -/
 theorem tateSelfProductRightTransitionInv_image_subset' (hI : I.FG) :
@@ -335,6 +348,8 @@ theorem tateSelfProductRightTransitionInv_image_subset' (hI : I.FG) :
     _ = ⇑(secondFactorOverlapChart R I q hI).base ⁻¹'
           Set.range (firstFactorOverlapChart R I q hI).base := hset
 
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
 /-- **Both shape, swapped ordering (inversion).** Analogue of
 `tateSelfProductBothTransition_image_subset'`; target region is `univ`. -/
 theorem tateSelfProductBothTransitionInv_image_subset' (hI : I.FG) :
@@ -351,6 +366,8 @@ theorem tateSelfProductBothTransitionInv_image_subset' (hI : I.FG) :
   rw [huniv]
   exact Set.subset_univ _
 
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
 /-- **The reduced range inclusion `H` (inversion)**, dispatched by Klein-four shape. The inversion
 analogue of `tateSelfProductGlueT'_range_reduced`. -/
 theorem tateSelfProductGlueTInv'_range_reduced (hI : I.FG) (i j k : Bool × Bool)
@@ -444,6 +461,8 @@ def tateSelfProductDInv (hI : I.FG) (i j k : Bool × Bool)
     tateSelfProductGlueTInv' R I q hI i j k hij hik hjk ≫
       (tateSelfProductBothChartIso R I q hI j k i hjk hij.symm hik.symm).inv
 
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
 /-- **The defining law of `tateSelfProductDInv`.** The inversion analogue of
 `tateSelfProductD_comp_bothChart`. -/
 theorem tateSelfProductDInv_comp_bothChart (hI : I.FG) (i j k : Bool × Bool)
@@ -652,6 +671,8 @@ rather than inlining them as branches of the shape lemmas — is what keeps this
 kernel's memory budget: see this module's docstring, "Build cost — do not inline the leg lemmas
 back into the shape lemmas (issue 636)". -/
 
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
 /-- First shape, `(x, x)` summand. -/
 private theorem firstLegXX (hI : I.FG) :
     CompletedTensorProduct.mapSpf hI (AlgHom.id R (awXInv R I q)) (locXInv R I q) ≫
@@ -665,6 +686,8 @@ private theorem firstLegXX (hI : I.FG) :
     bothInterchangeOpenImmersion_eq_mapSpf]
   exact legFirstShape R I hI _ _ _ _ (reflSymmToAlgHom R) _ (reflSymmToAlgHom R)
 
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
 /-- First shape, `(x, y)` summand. -/
 private theorem firstLegXY (hI : I.FG) :
     CompletedTensorProduct.mapSpf hI (AlgHom.id R (awXInv R I q)) (locYInv R I q) ≫
@@ -678,6 +701,8 @@ private theorem firstLegXY (hI : I.FG) :
     bothInterchangeOpenImmersion_eq_mapSpf]
   exact legFirstShape R I hI _ _ _ _ (reflSymmToAlgHom R) _ (reflSymmToAlgHom R)
 
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
 /-- First shape, `(y, x)` summand. -/
 private theorem firstLegYX (hI : I.FG) :
     CompletedTensorProduct.mapSpf hI (AlgHom.id R (awYInv R I q)) (locXInv R I q) ≫
@@ -691,6 +716,8 @@ private theorem firstLegYX (hI : I.FG) :
     bothInterchangeOpenImmersion_eq_mapSpf]
   exact legFirstShape R I hI _ _ _ _ (reflToAlgHom R) _ (reflToAlgHom R)
 
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
 /-- First shape, `(y, y)` summand. -/
 private theorem firstLegYY (hI : I.FG) :
     CompletedTensorProduct.mapSpf hI (AlgHom.id R (awYInv R I q)) (locYInv R I q) ≫
@@ -704,6 +731,8 @@ private theorem firstLegYY (hI : I.FG) :
     bothInterchangeOpenImmersion_eq_mapSpf]
   exact legFirstShape R I hI _ _ _ _ (reflToAlgHom R) _ (reflToAlgHom R)
 
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
 /-- Second shape, `(x, x)` summand. -/
 private theorem secondLegXX (hI : I.FG) :
     CompletedTensorProduct.mapSpf hI (locXInv R I q) (AlgHom.id R (awXInv R I q)) ≫
@@ -716,6 +745,8 @@ private theorem secondLegXX (hI : I.FG) :
     rightInterchangeOpenImmersion_eq_mapSpf, bothInterchangeOpenImmersion_eq_mapSpf]
   exact legSecondShape R I hI _ _ _ _ (reflSymmToAlgHom R) _ (reflSymmToAlgHom R)
 
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
 /-- Second shape, `(x, y)` summand. -/
 private theorem secondLegXY (hI : I.FG) :
     CompletedTensorProduct.mapSpf hI (locXInv R I q) (AlgHom.id R (awYInv R I q)) ≫
@@ -728,6 +759,8 @@ private theorem secondLegXY (hI : I.FG) :
     rightInterchangeOpenImmersion_eq_mapSpf, bothInterchangeOpenImmersion_eq_mapSpf]
   exact legSecondShape R I hI _ _ _ _ (reflToAlgHom R) _ (reflToAlgHom R)
 
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
 /-- Second shape, `(y, x)` summand. -/
 private theorem secondLegYX (hI : I.FG) :
     CompletedTensorProduct.mapSpf hI (locYInv R I q) (AlgHom.id R (awXInv R I q)) ≫
@@ -740,6 +773,8 @@ private theorem secondLegYX (hI : I.FG) :
     rightInterchangeOpenImmersion_eq_mapSpf, bothInterchangeOpenImmersion_eq_mapSpf]
   exact legSecondShape R I hI _ _ _ _ (reflSymmToAlgHom R) _ (reflSymmToAlgHom R)
 
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
 /-- Second shape, `(y, y)` summand. -/
 private theorem secondLegYY (hI : I.FG) :
     CompletedTensorProduct.mapSpf hI (locYInv R I q) (AlgHom.id R (awYInv R I q)) ≫
@@ -830,6 +865,8 @@ private theorem secondShapeIota_comp (hI : I.FG) :
       coprod.inr_desc, coprod.inl_desc_assoc, coprod.inr_desc_assoc, Category.assoc]
     exact iotaSecondLeg R I q _ _ hI
 
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
 /-- **First shape (inversion).** For a prefix `p` cut out over the first-factor overlap chart
 (`p ≫ firstFactorOverlapChart = bothFactorOverlapChart`), the first-factor inversion transition
 followed by the return chart matches the swap-first permutation followed by the both-chart. -/
@@ -843,22 +880,24 @@ private theorem firstShapeDInv (hq : q ∈ I) (hI : I.FG)
     rw [← cancel_mono (firstFactorOverlapChart R I q hI), hp, firstShapeIota_comp]
   refine coprod.hom_ext (coprod.hom_ext ?_ ?_) (coprod.hom_ext ?_ ?_)
   · simp only [firstShapeIota, coprod.inl_desc, coprod.inr_desc, coprod.inl_desc_assoc,
-      coprod.inr_desc_assoc, Category.assoc, tateSelfProductFirstTransitionInv,
+      Category.assoc, tateSelfProductFirstTransitionInv,
       tateSelfProductSwapFirstTransitionInv, firstFactorOverlapChart, bothFactorOverlapChart]
     exact firstLegXX R I q hI
-  · simp only [firstShapeIota, coprod.inl_desc, coprod.inr_desc, coprod.inl_desc_assoc,
+  · simp only [firstShapeIota, coprod.inr_desc, coprod.inl_desc_assoc,
       coprod.inr_desc_assoc, Category.assoc, tateSelfProductFirstTransitionInv,
       tateSelfProductSwapFirstTransitionInv, firstFactorOverlapChart, bothFactorOverlapChart]
     exact firstLegXY R I q hI
-  · simp only [firstShapeIota, coprod.inl_desc, coprod.inr_desc, coprod.inl_desc_assoc,
+  · simp only [firstShapeIota, coprod.inl_desc, coprod.inl_desc_assoc,
       coprod.inr_desc_assoc, Category.assoc, tateSelfProductFirstTransitionInv,
       tateSelfProductSwapFirstTransitionInv, firstFactorOverlapChart, bothFactorOverlapChart]
     exact firstLegYX R I q hI
-  · simp only [firstShapeIota, coprod.inl_desc, coprod.inr_desc, coprod.inl_desc_assoc,
+  · simp only [firstShapeIota, coprod.inl_desc, coprod.inr_desc,
       coprod.inr_desc_assoc, Category.assoc, tateSelfProductFirstTransitionInv,
       tateSelfProductSwapFirstTransitionInv, firstFactorOverlapChart, bothFactorOverlapChart]
     exact firstLegYY R I q hI
 
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
 /-- **Second shape (inversion).** The second-factor analogue of `firstShapeDInv`. -/
 private theorem secondShapeDInv (hq : q ∈ I) (hI : I.FG)
     (p : ((dXX R I q ⨿ dXY R I q) ⨿ (dYX R I q ⨿ dYY R I q)) ⟶ (dAX R I q ⨿ dAY R I q))
@@ -870,22 +909,24 @@ private theorem secondShapeDInv (hq : q ∈ I) (hI : I.FG)
     rw [← cancel_mono (secondFactorOverlapChart R I q hI), hp, secondShapeIota_comp]
   refine coprod.hom_ext (coprod.hom_ext ?_ ?_) (coprod.hom_ext ?_ ?_)
   · simp only [secondShapeIota, coprod.inl_desc, coprod.inr_desc, coprod.inl_desc_assoc,
-      coprod.inr_desc_assoc, Category.assoc, tateSelfProductRightTransitionInv,
+      Category.assoc, tateSelfProductRightTransitionInv,
       tateSelfProductSwapSecondTransitionInv, secondFactorOverlapChart, bothFactorOverlapChart]
     exact secondLegXX R I q hI
-  · simp only [secondShapeIota, coprod.inl_desc, coprod.inr_desc, coprod.inl_desc_assoc,
+  · simp only [secondShapeIota, coprod.inl_desc, coprod.inl_desc_assoc,
       coprod.inr_desc_assoc, Category.assoc, tateSelfProductRightTransitionInv,
       tateSelfProductSwapSecondTransitionInv, secondFactorOverlapChart, bothFactorOverlapChart]
     exact secondLegXY R I q hI
-  · simp only [secondShapeIota, coprod.inl_desc, coprod.inr_desc, coprod.inl_desc_assoc,
+  · simp only [secondShapeIota, coprod.inr_desc, coprod.inl_desc_assoc,
       coprod.inr_desc_assoc, Category.assoc, tateSelfProductRightTransitionInv,
       tateSelfProductSwapSecondTransitionInv, secondFactorOverlapChart, bothFactorOverlapChart]
     exact secondLegYX R I q hI
-  · simp only [secondShapeIota, coprod.inl_desc, coprod.inr_desc, coprod.inl_desc_assoc,
+  · simp only [secondShapeIota, coprod.inl_desc, coprod.inr_desc,
       coprod.inr_desc_assoc, Category.assoc, tateSelfProductRightTransitionInv,
       tateSelfProductSwapSecondTransitionInv, secondFactorOverlapChart, bothFactorOverlapChart]
     exact secondLegYY R I q hI
 
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
 /-- **Both shape (inversion).** When `i` and `j` differ in both coordinates the prefix `p` is forced
 to be the identity (it factors through the mono `bothFactorOverlapChart`), and both the transition
 and the permutation are `tateSelfProductBothTransitionInv`. -/
@@ -899,6 +940,8 @@ private theorem bothShapeDInv (hq : q ∈ I) (hI : I.FG)
   obtain rfl : p = 𝟙 _ := by
     rw [← cancel_mono (bothFactorOverlapChart R I q hI), Category.id_comp]; exact hp
   rw [Category.id_comp]
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
 /-- **The shape-dispatched summand comparison.** For a prefix `p : bothOverlapObj ⟶ V i j` cut out
 over the overlap chart `f i j` (`p ≫ f i j = bothChart`), the genuine transition `t_inv i j` on the
 shared overlap, composed with the return chart `f j i`, agrees with the summand permutation
@@ -925,6 +968,8 @@ private theorem tateSelfProductDInv_dispatch (hq : q ∈ I) (hI : I.FG) (i j k :
            | exact secondShapeDInv R I q hq hI p hp
            | exact bothShapeDInv R I q hq hI p hp)
 
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
 /-- **The 𝔾m-inversion self-product cocycle payload.** For every pairwise-distinct triple
 `i j k : Bool × Bool` the conjugated self-map `tateSelfProductDInv i j k` equals the `hom` leg of
 the explicit summand permutation `tateSelfProductSigmaInv i j k`. The inversion analogue of

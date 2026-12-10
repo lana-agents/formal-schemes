@@ -1,14 +1,11 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.TateSelfProductTripleOverlap
 import FormalSchemes.TateSelfProductTransition
 import FormalSchemes.TwoPatchFibreProductProjection
-
-set_option linter.style.header false
--- The completed-tensor interchange morphisms range over the nested localization/completion
--- towers of the completed tensor product, which are slow for the elaborator and the kernel;
--- raise the budgets (matching `TateSelfProductTripleOverlap.lean`).
-set_option linter.style.setOption false
-set_option maxHeartbeats 3200000
-set_option synthInstance.maxHeartbeats 1000000
 
 /-!
 # Base-map / range tracking of the Tate self-product overlap transitions
@@ -146,6 +143,10 @@ theorem secondFactorOverlapChart_range_eq_preimage (hI : I.FG) :
               (overlapY R I q)) :
             Set (FormalSpectrum (I.map (algebraMap R (annulusAlgebra R I q))))))).symm
 
+set_option maxHeartbeats 3200000 in
+-- The completed-tensor interchange morphisms range over the nested localization/completion
+-- towers of the completed tensor product, which are slow for the elaborator and the kernel;
+-- raise the budgets (matching `TateSelfProductTripleOverlap.lean`).
 /-- **First shape.** `tateSelfProductFirstTransition` carries the source triple-overlap region
 `f_first ⁻¹' range f_second` into the target region `f_first ⁻¹' range f_both`. This is the range
 inclusion `H` for the four-chart cocycle where the source chart transition is the first-factor swap.
@@ -172,6 +173,10 @@ theorem tateSelfProductFirstTransition_image_subset (hI : I.FG) :
 
 /-! ### Both shape: trivial, the both-overlap range sits inside both single-factor ranges -/
 
+set_option maxHeartbeats 3200000 in
+-- The completed-tensor interchange morphisms range over the nested localization/completion
+-- towers of the completed tensor product, which are slow for the elaborator and the kernel;
+-- raise the budgets (matching `TateSelfProductTripleOverlap.lean`).
 /-- **Both shape.** `tateSelfProductBothTransition` carries the source region
 `f_both ⁻¹' range f_first` into `f_both ⁻¹' range f_second`. Trivial: every point of the
 both-overlap object maps under `f_both` into `range f_both ⊆ range f_second`

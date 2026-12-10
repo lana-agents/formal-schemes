@@ -1,7 +1,10 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.ActionQuotientChartAt
 import FormalSchemes.SpfHomColimitTarget
-
-set_option linter.style.header false
 
 /-!
 # EGA I 10.6.10's target datum already charts the image of the morphism it produces

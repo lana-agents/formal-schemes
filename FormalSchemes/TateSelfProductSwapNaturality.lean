@@ -1,10 +1,10 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.TateSelfProductTPrimeSummandIdentify
 import FormalSchemes.TateSelfProductSummandNaturality
-
-set_option linter.style.header false
-set_option linter.style.setOption false
-set_option maxHeartbeats 3200000
-set_option synthInstance.maxHeartbeats 1000000
 
 /-!
 # Naturality of the swap involutions against the both-overlap chart (Family A)
@@ -104,6 +104,8 @@ private theorem mapSpf_congr {A₀ B₀ A₁ B₁ : Type u} [CommRing A₀] [Com
 
 /-! ### The two swap naturality squares -/
 
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
 /-- **Swap-first naturality.** The first-coordinate swap involution of the both-overlap object,
 composed with the both-factor overlap chart into `Spf(A ⊗̂_R A)`, is `mapSpf` of the coordinate swap
 on the first tensor factor (the second factor untouched). -/
@@ -138,6 +140,8 @@ theorem tateSelfProductSwapFirstTransition_naturality (hI : I.FG) :
       ← CompletedTensorProduct.mapSpf_comp]
     exact mapSpf_congr R I hI (chartTrans_comp_locX R I q hI) (by ext a; simp)
 
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
 /-- **Swap-second naturality.** The second-coordinate swap involution of the both-overlap object,
 composed with the both-factor overlap chart into `Spf(A ⊗̂_R A)`, is `mapSpf` of the coordinate swap
 on the second tensor factor (the first factor untouched). -/

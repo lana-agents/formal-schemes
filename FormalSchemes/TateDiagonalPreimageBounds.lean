@@ -1,12 +1,10 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.DiagonalPreimageGraph
 import FormalSchemes.TateGraphCodiagonalXLift
-
-set_option linter.style.header false
-set_option linter.style.setOption false
-set_option maxHeartbeats 3200000
-set_option synthInstance.maxHeartbeats 1000000
-set_option maxRecDepth 8000
-set_option linter.unusedSectionVars false
 
 /-!
 # The eight preimage bounds of the Tate diagonal in a mixed chart
@@ -52,6 +50,8 @@ with `Spf` of the corresponding ring map, and the resulting geometric forms
 * [Grothendieck, *Éléments de géométrie algébrique I*][EGA1], Ch. I, §10.15.
 -/
 
+set_option maxRecDepth 8000
+
 noncomputable section
 
 open Ideal AlgebraicGeometry CategoryTheory CategoryTheory.Limits FormalSpectrum
@@ -72,6 +72,8 @@ variable [TopologicalSpace E]
 variable [TopologicalSpace (CompletedTensorProduct R I A A)]
   [IsAdicRing (idealOfDefinition R I A A)]
 
+omit [TopologicalSpace R] [IsAdicRing I] [TopologicalSpace (CompletedTensorProduct R I A A)]
+  [IsAdicRing (idealOfDefinition R I A A)] in
 /-- **The preimage bound, right shape.** Let `φ : A ⊗̂_R A →+* A ⊗̂_R C` send `inl a ↦ inl a` and
 `inr a ↦ inr (θ a)`, and let `g : A ⊗̂_R C →+* E` be adic with `g (inl a) = f₁ a` and
 `g (inr c) = ψ c` for an `R`-algebra isomorphism `ψ : C ≃ₐ[R] E`. If `ψ ∘ θ = f₁` — the *graph
@@ -136,6 +138,8 @@ theorem preimage_range_codiagonal_subset_of_inr_iso
     rw [h2, sub_self]
     exact Submodule.zero_mem _
 
+omit [TopologicalSpace R] [IsAdicRing I] [TopologicalSpace (CompletedTensorProduct R I A A)]
+  [IsAdicRing (idealOfDefinition R I A A)] in
 /-- **The preimage bound, left shape** — the mirror of
 `CompletedTensorProduct.preimage_range_codiagonal_subset_of_inr_iso` with the isomorphism leg of
 `g` on the *first* tensor factor. Here the `inl` graph relation vanishes and the `inr` one is
@@ -194,6 +198,7 @@ theorem preimage_range_codiagonal_subset_of_inl_iso
     rw [h2, ← hφl a, ← hφr a, ← neg_sub]
     exact Submodule.neg_mem _ (Submodule.mem_sup_left (map_inl_sub_map_inr_mem φ a))
 
+omit [TopologicalSpace R] [IsAdicRing I] in
 /-- Adicity of a composite of two functorial maps. -/
 theorem map_comp_map_le_comap {A B A' B' A'' B'' : Type u}
     [CommRing A] [CommRing B] [CommRing A'] [CommRing B'] [CommRing A''] [CommRing B'']
@@ -223,6 +228,7 @@ variable [TopologicalSpace R] [IsAdicRing I]
 
 /-! ### The affine diagonal chart as `Spf` of the codiagonal -/
 
+omit [TopologicalSpace R] [IsAdicRing I] in
 /-- The codiagonal `∇ : A ⊗̂_R A →+* A` is adic for the annulus ideal convention
 `annulusIdealOfDefinition` — the continuity witness built into `diagChart`, exposed by name. -/
 theorem annulusCodiagonal_le_comap (hI : I.FG) :
@@ -240,6 +246,7 @@ theorem annulusCodiagonal_le_comap (hI : I.FG) :
   rw [CompletedTensorProduct.map_codiagonal_eq (R := R) (I := I) (A := annulusAlgebra R I q)]
   exact (annulus_map_eq R I q).le
 
+omit [TopologicalSpace R] [IsAdicRing I] in
 /-- The base map of the affine diagonal chart is `FormalSpectrum.map` of the codiagonal. -/
 theorem diagChart_base_eq (hI : I.FG) :
     haveI : IsAdicRing (I.map (algebraMap R (annulusAlgebra R I q))) :=
@@ -257,6 +264,7 @@ theorem diagChart_base_eq (hI : I.FG) :
 
 /-! ### The four leg identities -/
 
+omit [IsNoetherianRing R] [TopologicalSpace R] [IsAdicRing I] in
 /-- `ψʸ ∘ τ ∘ (A → A{1/x})` is the structural map `A → A[x⁻¹]^∧`. -/
 theorem graphChartAlgY_transition_locX (hI : I.FG) (a : annulusAlgebra R I q) :
     graphChartAlgY R I q hI
@@ -266,6 +274,7 @@ theorem graphChartAlgY_transition_locX (hI : I.FG) (a : annulusAlgebra R I q) :
       algebraMap (annulusAlgebra R I q) (annulusOverlap R I q) a := by
   rw [graphChartAlgY_transition_apply, IsScalarTower.coe_toAlgHom', graphChartAlgX_algebraMap]
 
+omit [IsNoetherianRing R] [TopologicalSpace R] [IsAdicRing I] in
 /-- `ψʸ_plain ∘ τ ∘ (A → A{1/x})` is `invLocXY`. -/
 theorem chartBridgeY_transition_locX (hI : I.FG) (a : annulusAlgebra R I q) :
     chartBridgeY R I q
@@ -276,6 +285,7 @@ theorem chartBridgeY_transition_locX (hI : I.FG) (a : annulusAlgebra R I q) :
   rw [chartBridgeY_transition_apply, IsScalarTower.coe_toAlgHom', graphChartAlgX_algebraMap,
     invLocXY_apply]
 
+omit [IsNoetherianRing R] [TopologicalSpace R] [IsAdicRing I] in
 /-- `ψˣ ∘ τ⁻¹ ∘ (A → A{1/y})` is `invFlipLocX`. -/
 theorem graphChartAlgX_transitionSymm_locY (hI : I.FG) (a : annulusAlgebra R I q) :
     graphChartAlgX R I q
@@ -291,6 +301,7 @@ theorem graphChartAlgX_transitionSymm_locY (hI : I.FG) (a : annulusAlgebra R I q
   rw [← h, IsScalarTower.coe_toAlgHom', graphChartAlgY_algebraMap, invFlipLocX_apply,
     IsScalarTower.coe_toAlgHom']
 
+omit [IsNoetherianRing R] [TopologicalSpace R] [IsAdicRing I] in
 /-- `ψˣʸ ∘ τ⁻¹ ∘ (A → A{1/y})` is the structural map `A → A[y⁻¹]^∧`. -/
 theorem graphChartAlgXY_transitionSymm_locY (hI : I.FG) (a : annulusAlgebra R I q) :
     graphChartAlgXY R I q hI
@@ -309,6 +320,7 @@ theorem graphChartAlgXY_transitionSymm_locY (hI : I.FG) (a : annulusAlgebra R I 
 
 /-! ### The legs of the three `#236` lifts that were not exposed -/
 
+omit [IsNoetherianRing R] [TopologicalSpace R] [IsAdicRing I] in
 theorem graphLiftY_inl (hI : I.FG)
     (z : awayCompletion (I.map (algebraMap R (annulusAlgebra R I q))) (overlapY R I q)) :
     graphLiftY R I q hI (inl R I _ _ z) = chartBridgeY R I q z := by
@@ -317,12 +329,14 @@ theorem graphLiftY_inl (hI : I.FG)
   rw [graphLiftY, lift_inl]
   rfl
 
+omit [IsNoetherianRing R] [TopologicalSpace R] [IsAdicRing I] in
 theorem graphLiftY_inr (hI : I.FG) (a : annulusAlgebra R I q) :
     graphLiftY R I q hI (inr R I _ _ a) = invLocXY R I q hI a := by
   haveI : IsAdicComplete (annulusOverlapIdealY R I q) (annulusOverlapY R I q) :=
     (annulusOverlapY_isAdicRing R I q hI).toIsAdicComplete
   rw [graphLiftY, lift_inr]
 
+omit [IsNoetherianRing R] [TopologicalSpace R] [IsAdicRing I] in
 theorem graphLiftXY_inl (hI : I.FG)
     (z : awayCompletion (I.map (algebraMap R (annulusAlgebra R I q))) (overlapY R I q)) :
     graphLiftXY R I q hI (inl R I _ _ z) = graphChartAlgY R I q hI z := by
@@ -331,6 +345,7 @@ theorem graphLiftXY_inl (hI : I.FG)
   rw [graphLiftXY, lift_inl]
   rfl
 
+omit [IsNoetherianRing R] [TopologicalSpace R] [IsAdicRing I] in
 theorem graphLiftXY_inr (hI : I.FG) (a : annulusAlgebra R I q) :
     graphLiftXY R I q hI (inr R I _ _ a) =
       algebraMap (annulusAlgebra R I q) (annulusOverlap R I q) a := by
@@ -339,12 +354,14 @@ theorem graphLiftXY_inr (hI : I.FG) (a : annulusAlgebra R I q) :
   rw [graphLiftXY, lift_inr]
   rfl
 
+omit [IsNoetherianRing R] [TopologicalSpace R] [IsAdicRing I] in
 theorem graphLiftYX_inl (hI : I.FG) (a : annulusAlgebra R I q) :
     graphLiftYX R I q hI (inl R I _ _ a) = invLocXY R I q hI a := by
   haveI : IsAdicComplete (annulusOverlapIdealY R I q) (annulusOverlapY R I q) :=
     (annulusOverlapY_isAdicRing R I q hI).toIsAdicComplete
   rw [graphLiftYX, lift_inl]
 
+omit [IsNoetherianRing R] [TopologicalSpace R] [IsAdicRing I] in
 theorem graphLiftYX_inr (hI : I.FG)
     (z : awayCompletion (I.map (algebraMap R (annulusAlgebra R I q))) (overlapY R I q)) :
     graphLiftYX R I q hI (inr R I _ _ z) = chartBridgeY R I q z := by
@@ -355,6 +372,9 @@ theorem graphLiftYX_inr (hI : I.FG)
 
 /-! ### The eight preimage bounds -/
 
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
+omit [TopologicalSpace R] [IsAdicRing I] in
 /-- **Mixed chart `(false, true)`, `c = false`, `dAY` summand.** The preimage of the affine
 diagonal locus under the transition composite of the `y`-localized summand of the second-factor
 overlap lies in the range of the `x`-side graph lift. -/
@@ -410,6 +430,9 @@ theorem preimage_range_diagChart_subset_second_dAY_x (hI : I.FG) :
     (fun a => graphLiftX_inl R I q hI a) (fun z => graphLiftX_inr R I q hI z)
     (fun a => graphChartAlgY_transition_locX R I q hI a)
 
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
+omit [TopologicalSpace R] [IsAdicRing I] in
 /-- **Mixed chart `(true, false)`, `c = true`, `dAY` summand.** -/
 theorem preimage_range_diagChart_subset_second_dAY_y (hI : I.FG) :
     haveI : IsAdicRing (I.map (algebraMap R (annulusAlgebra R I q))) :=
@@ -480,6 +503,9 @@ theorem preimage_range_diagChart_subset_second_dAY_y (hI : I.FG) :
     (fun a => graphLiftYX_inl R I q hI a) (fun z => graphLiftYX_inr R I q hI z)
     (fun a => chartBridgeY_transition_locX R I q hI a)
 
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
+omit [TopologicalSpace R] [IsAdicRing I] in
 /-- **Mixed chart `(false, true)`, `c = false`, `dAX` summand.** -/
 theorem preimage_range_diagChart_subset_second_dAX_y (hI : I.FG) :
     haveI : IsAdicRing (I.map (algebraMap R (annulusAlgebra R I q))) :=
@@ -550,6 +576,9 @@ theorem preimage_range_diagChart_subset_second_dAX_y (hI : I.FG) :
     (fun a => graphLiftAXtoY_inl R I q hI a) (fun z => graphLiftAXtoY_inr R I q hI z)
     (fun a => graphChartAlgXY_transitionSymm_locY R I q hI a)
 
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
+omit [TopologicalSpace R] [IsAdicRing I] in
 /-- **Mixed chart `(true, false)`, `c = true`, `dAX` summand.** -/
 theorem preimage_range_diagChart_subset_second_dAX_x (hI : I.FG) :
     haveI : IsAdicRing (I.map (algebraMap R (annulusAlgebra R I q))) :=
@@ -620,6 +649,9 @@ theorem preimage_range_diagChart_subset_second_dAX_x (hI : I.FG) :
     (fun a => graphLiftAXtoX_inl R I q hI a) (fun z => graphLiftAXtoX_inr R I q hI z)
     (fun a => graphChartAlgX_transitionSymm_locY R I q hI a)
 
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
+omit [TopologicalSpace R] [IsAdicRing I] in
 /-- **Mixed chart `(false, true)`, `c = true`, `dYA` summand.** -/
 theorem preimage_range_diagChart_subset_first_dYA_y (hI : I.FG) :
     haveI : IsAdicRing (I.map (algebraMap R (annulusAlgebra R I q))) :=
@@ -690,6 +722,9 @@ theorem preimage_range_diagChart_subset_first_dYA_y (hI : I.FG) :
     (fun z => graphLiftY_inl R I q hI z) (fun a => graphLiftY_inr R I q hI a)
     (fun a => chartBridgeY_transition_locX R I q hI a)
 
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
+omit [TopologicalSpace R] [IsAdicRing I] in
 /-- **Mixed chart `(true, false)`, `c = false`, `dYA` summand.** -/
 theorem preimage_range_diagChart_subset_first_dYA_x (hI : I.FG) :
     haveI : IsAdicRing (I.map (algebraMap R (annulusAlgebra R I q))) :=
@@ -760,6 +795,9 @@ theorem preimage_range_diagChart_subset_first_dYA_x (hI : I.FG) :
     (fun z => graphLiftXY_inl R I q hI z) (fun a => graphLiftXY_inr R I q hI a)
     (fun a => graphChartAlgY_transition_locX R I q hI a)
 
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
+omit [TopologicalSpace R] [IsAdicRing I] in
 /-- **Mixed chart `(false, true)`, `c = true`, `dXA` summand.** -/
 theorem preimage_range_diagChart_subset_first_dXA_x (hI : I.FG) :
     haveI : IsAdicRing (I.map (algebraMap R (annulusAlgebra R I q))) :=
@@ -830,6 +868,9 @@ theorem preimage_range_diagChart_subset_first_dXA_x (hI : I.FG) :
     (fun z => graphLiftXAtoX_inl R I q hI z) (fun a => graphLiftXAtoX_inr R I q hI a)
     (fun a => graphChartAlgX_transitionSymm_locY R I q hI a)
 
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
+omit [TopologicalSpace R] [IsAdicRing I] in
 /-- **Mixed chart `(true, false)`, `c = false`, `dXA` summand.** -/
 theorem preimage_range_diagChart_subset_first_dXA_y (hI : I.FG) :
     haveI : IsAdicRing (I.map (algebraMap R (annulusAlgebra R I q))) :=
@@ -900,9 +941,11 @@ theorem preimage_range_diagChart_subset_first_dXA_y (hI : I.FG) :
     (fun z => graphLiftXAtoY_inl R I q hI z) (fun a => graphLiftXAtoY_inr R I q hI a)
     (fun a => graphChartAlgXY_transitionSymm_locY R I q hI a)
 
-
 /-! ### The four transition composites as `Spf` of the corresponding ring map -/
 
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
+omit [IsNoetherianRing R] [TopologicalSpace R] [IsAdicRing I] in
 /-- The `dAY`-summand transition composite of the second-factor overlap, as `Spf` of `φ`. -/
 theorem spfSecondTransitionDAY_eq (hI : I.FG) :
     haveI : IsAdicRing (idealOfDefinition R I (annulusAlgebra R I q) (annulusAlgebra R I q)) :=
@@ -938,6 +981,9 @@ theorem spfSecondTransitionDAY_eq (hI : I.FG) :
     ← FormalSpectrum.locallyRingedSpaceMap_comp
       (hIK := CompletedTensorProduct.map_comp_map_le_comap hI _ _ _ _)]
 
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
+omit [IsNoetherianRing R] [TopologicalSpace R] [IsAdicRing I] in
 /-- The `dAX`-summand transition composite of the second-factor overlap, as `Spf` of `φ`. -/
 theorem spfSecondTransitionDAX_eq (hI : I.FG) :
     haveI : IsAdicRing (idealOfDefinition R I (annulusAlgebra R I q) (annulusAlgebra R I q)) :=
@@ -974,6 +1020,9 @@ theorem spfSecondTransitionDAX_eq (hI : I.FG) :
     ← FormalSpectrum.locallyRingedSpaceMap_comp
       (hIK := CompletedTensorProduct.map_comp_map_le_comap hI _ _ _ _)]
 
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
+omit [IsNoetherianRing R] [TopologicalSpace R] [IsAdicRing I] in
 /-- The `dYA`-summand transition composite of the first-factor overlap, as `Spf` of `φ`. -/
 theorem spfFirstTransitionDYA_eq (hI : I.FG) :
     haveI : IsAdicRing (idealOfDefinition R I (annulusAlgebra R I q) (annulusAlgebra R I q)) :=
@@ -1015,6 +1064,9 @@ theorem spfFirstTransitionDYA_eq (hI : I.FG) :
     ← FormalSpectrum.locallyRingedSpaceMap_comp
       (hIK := CompletedTensorProduct.map_comp_map_le_comap hI _ _ _ _)]
 
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
+omit [IsNoetherianRing R] [TopologicalSpace R] [IsAdicRing I] in
 /-- The `dXA`-summand transition composite of the first-factor overlap, as `Spf` of `φ`. -/
 theorem spfFirstTransitionDXA_eq (hI : I.FG) :
     haveI : IsAdicRing (idealOfDefinition R I (annulusAlgebra R I q) (annulusAlgebra R I q)) :=
@@ -1059,6 +1111,7 @@ theorem spfFirstTransitionDXA_eq (hI : I.FG) :
 
 /-! ### Geometric forms of the eight bounds -/
 
+omit [TopologicalSpace R] [IsAdicRing I] in
 /-- **Geometric form** for the mixed
 chart `(false, true)`, `c = false`, `dAY` summand: the preimage of the
 affine diagonal locus under that summand's transition composite lies in the range of its graph
@@ -1107,6 +1160,7 @@ theorem spfPreimage_range_diagChart_subset_second_dAY_x (hI : I.FG) :
   rw [spfSecondTransitionDAY_eq]
   exact preimage_range_diagChart_subset_second_dAY_x R I q hI
 
+omit [TopologicalSpace R] [IsAdicRing I] in
 /-- **Geometric form** for the mixed
 chart `(true, false)`, `c = true`, `dAY` summand: the preimage of the
 affine diagonal locus under that summand's transition composite lies in the range of its graph
@@ -1155,6 +1209,7 @@ theorem spfPreimage_range_diagChart_subset_second_dAY_y (hI : I.FG) :
   rw [spfSecondTransitionDAY_eq]
   exact preimage_range_diagChart_subset_second_dAY_y R I q hI
 
+omit [TopologicalSpace R] [IsAdicRing I] in
 /-- **Geometric form** for the mixed
 chart `(false, true)`, `c = false`, `dAX` summand: the preimage of the
 affine diagonal locus under that summand's transition composite lies in the range of its graph
@@ -1203,6 +1258,7 @@ theorem spfPreimage_range_diagChart_subset_second_dAX_y (hI : I.FG) :
   rw [spfSecondTransitionDAX_eq]
   exact preimage_range_diagChart_subset_second_dAX_y R I q hI
 
+omit [TopologicalSpace R] [IsAdicRing I] in
 /-- **Geometric form** for the mixed
 chart `(true, false)`, `c = true`, `dAX` summand: the preimage of the
 affine diagonal locus under that summand's transition composite lies in the range of its graph
@@ -1251,6 +1307,7 @@ theorem spfPreimage_range_diagChart_subset_second_dAX_x (hI : I.FG) :
   rw [spfSecondTransitionDAX_eq]
   exact preimage_range_diagChart_subset_second_dAX_x R I q hI
 
+omit [TopologicalSpace R] [IsAdicRing I] in
 /-- **Geometric form** for the mixed
 chart `(false, true)`, `c = true`, `dYA` summand: the preimage of the
 affine diagonal locus under that summand's transition composite lies in the range of its graph
@@ -1299,6 +1356,7 @@ theorem spfPreimage_range_diagChart_subset_first_dYA_y (hI : I.FG) :
   rw [spfFirstTransitionDYA_eq]
   exact preimage_range_diagChart_subset_first_dYA_y R I q hI
 
+omit [TopologicalSpace R] [IsAdicRing I] in
 /-- **Geometric form** for the mixed
 chart `(true, false)`, `c = false`, `dYA` summand: the preimage of the
 affine diagonal locus under that summand's transition composite lies in the range of its graph
@@ -1347,6 +1405,7 @@ theorem spfPreimage_range_diagChart_subset_first_dYA_x (hI : I.FG) :
   rw [spfFirstTransitionDYA_eq]
   exact preimage_range_diagChart_subset_first_dYA_x R I q hI
 
+omit [TopologicalSpace R] [IsAdicRing I] in
 /-- **Geometric form** for the mixed
 chart `(false, true)`, `c = true`, `dXA` summand: the preimage of the
 affine diagonal locus under that summand's transition composite lies in the range of its graph
@@ -1395,6 +1454,7 @@ theorem spfPreimage_range_diagChart_subset_first_dXA_x (hI : I.FG) :
   rw [spfFirstTransitionDXA_eq]
   exact preimage_range_diagChart_subset_first_dXA_x R I q hI
 
+omit [TopologicalSpace R] [IsAdicRing I] in
 /-- **Geometric form** for the mixed
 chart `(true, false)`, `c = false`, `dXA` summand: the preimage of the
 affine diagonal locus under that summand's transition composite lies in the range of its graph
@@ -1442,6 +1502,5 @@ theorem spfPreimage_range_diagChart_subset_first_dXA_y (hI : I.FG) :
     CompletedTensorProduct.isAdicRing R I _ _ hI
   rw [spfFirstTransitionDXA_eq]
   exact preimage_range_diagChart_subset_first_dXA_y R I q hI
-
 
 end AlgebraicGeometry

@@ -1,10 +1,11 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.CompletedTensorAwayInterchangeMixedPullback
 import FormalSchemes.TateOverlapSummandAffine
 import FormalSchemes.TateTensorOverlapChartIso
-
-set_option linter.style.header false
-set_option linter.style.setOption false
-set_option maxHeartbeats 3200000
 
 /-!
 # The summands of the one-sided tensored Tate overlaps are `Spf` of the splitting's projections
@@ -280,6 +281,8 @@ theorem coprod_inr_comp_tensorOverlapChartIsoFirst_inv (hq : q ∈ I) (hI : I.FG
     tensorOverlapChartIsoFirst_inv_fac, firstFactorOverlapChart, coprod.inr_desc,
     tensorOverlapSummandYFirst_comp]
 
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
 /-- The `hom` form of `coprod_inl_comp_tensorOverlapChartIsoFirst_inv`. -/
 @[reassoc (attr := simp)]
 theorem tensorOverlapSummandXFirst_comp_tensorOverlapChartIsoFirst_hom (hq : q ∈ I) (hI : I.FG) :
@@ -288,6 +291,8 @@ theorem tensorOverlapSummandXFirst_comp_tensorOverlapChartIsoFirst_hom (hq : q �
   rw [← coprod_inl_comp_tensorOverlapChartIsoFirst_inv R I q hq hI, Category.assoc,
     Iso.inv_hom_id, Category.comp_id]
 
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
 /-- The `hom` form of `coprod_inr_comp_tensorOverlapChartIsoFirst_inv`. -/
 @[reassoc (attr := simp)]
 theorem tensorOverlapSummandYFirst_comp_tensorOverlapChartIsoFirst_hom (hq : q ∈ I) (hI : I.FG) :
@@ -296,6 +301,8 @@ theorem tensorOverlapSummandYFirst_comp_tensorOverlapChartIsoFirst_hom (hq : q �
   rw [← coprod_inr_comp_tensorOverlapChartIsoFirst_inv R I q hq hI, Category.assoc,
     Iso.inv_hom_id, Category.comp_id]
 
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
 /-- **The packaged form**: the inverse of the tensored first-factor identification is the coproduct
 of the two affine summand maps. This is the shape 705c's `coprod.hom_ext` consumes. -/
 @[reassoc]
@@ -377,6 +384,8 @@ theorem coprod_inr_comp_tensorOverlapChartIsoSecond_inv (hq : q ∈ I) (hI : I.F
     tensorOverlapChartIsoSecond_inv_fac, secondFactorOverlapChart, coprod.inr_desc,
     tensorOverlapSummandYSecond_comp]
 
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
 /-- The `hom` form of `coprod_inl_comp_tensorOverlapChartIsoSecond_inv`. -/
 @[reassoc (attr := simp)]
 theorem tensorOverlapSummandXSecond_comp_tensorOverlapChartIsoSecond_hom (hq : q ∈ I) (hI : I.FG) :
@@ -385,6 +394,8 @@ theorem tensorOverlapSummandXSecond_comp_tensorOverlapChartIsoSecond_hom (hq : q
   rw [← coprod_inl_comp_tensorOverlapChartIsoSecond_inv R I q hq hI, Category.assoc,
     Iso.inv_hom_id, Category.comp_id]
 
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
 /-- The `hom` form of `coprod_inr_comp_tensorOverlapChartIsoSecond_inv`. -/
 @[reassoc (attr := simp)]
 theorem tensorOverlapSummandYSecond_comp_tensorOverlapChartIsoSecond_hom (hq : q ∈ I) (hI : I.FG) :
@@ -393,6 +404,8 @@ theorem tensorOverlapSummandYSecond_comp_tensorOverlapChartIsoSecond_hom (hq : q
   rw [← coprod_inr_comp_tensorOverlapChartIsoSecond_inv R I q hq hI, Category.assoc,
     Iso.inv_hom_id, Category.comp_id]
 
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
 /-- **The packaged form** for the second-factor overlap. -/
 @[reassoc]
 theorem coprod_desc_tensorOverlapSummandSecond (hq : q ∈ I) (hI : I.FG) :

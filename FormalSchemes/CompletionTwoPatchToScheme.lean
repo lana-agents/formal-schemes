@@ -1,10 +1,13 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.CompletionBasicOpenMap
 import FormalSchemes.CompletionGlueTwoPatch
 import FormalSchemes.CompletionGlueTwoPatchCondition
 import FormalSchemes.GlueMorphisms
 import FormalSchemes.SpecAwayOverlap
-
-set_option linter.style.header false
 
 /-!
 # The two-patch glued scheme, and the completion morphism into it (EGA I, 10.8)

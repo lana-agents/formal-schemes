@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.TateSelfProductTripleOverlap
 import FormalSchemes.TateSelfProductTransition
 import FormalSchemes.TateTransition
@@ -5,11 +10,6 @@ import FormalSchemes.TwoPatchFibreProductObject
 import FormalSchemes.TateChartTransitionAlgEq
 import FormalSchemes.CompletedTensorAwayInterchangeMixedPullback
 import FormalSchemes.CompletedTensorAwayInterchangeBothPullback
-
-set_option linter.style.header false
-set_option linter.style.setOption false
-set_option maxHeartbeats 3200000
-set_option synthInstance.maxHeartbeats 1000000
 
 /-!
 # Transition-through-chart naturality of the Tate self-product overlaps (Family B)
@@ -301,6 +301,8 @@ theorem tateSelfProductRightTransition_naturality (hI : I.FG) :
       ← CompletedTensorProduct.mapSpf_comp]
     exact mapSpf_congr R I hI (refl_comp_id R I q) (chartTrans_comp_locX R I q hI)
 
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
 /-- **Both-factor transition naturality.** The both-factor overlap transition, composed with the
 both-factor overlap chart into `Spf(A ⊗̂_R A)`, is `mapSpf` of the coordinate swap on *both* tensor
 factors. -/

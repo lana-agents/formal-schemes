@@ -1,7 +1,10 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.AffineSeparated
 import Mathlib.RingTheory.Spectrum.Prime.RingHom
-
-set_option linter.style.header false
 
 /-!
 # The diagonal of an affine formal spectrum is a closed embedding
@@ -95,7 +98,8 @@ variable [TopologicalSpace A] [IsAdicRing (I.map (algebraMap R A))]
 variable [TopologicalSpace (CompletedTensorProduct R I A A)]
   [IsAdicRing (idealOfDefinition R I A A)]
 
-set_option linter.unusedSectionVars false in
+omit [TopologicalSpace R] [IsAdicRing I] [TopologicalSpace (CompletedTensorProduct R I A A)]
+  [IsAdicRing (idealOfDefinition R I A A)] in
 /-- The codiagonal `∇ : A ⊗̂_R A →+* A` carries the ideal of definition `idealOfDefinition R I A A`
 of `A ⊗̂_R A` into the ideal of definition `I·A` of `A` — the continuity/adic-compatibility input
 making `∇` induce a morphism of formal spectra. It is `CompletedTensorProduct.lift_le_comap`
@@ -106,6 +110,8 @@ theorem codiagonal_le_comap (hI : I.FG) :
     ‹IsAdicRing (I.map (algebraMap R A))›.toIsAdicComplete
   exact lift_le_comap (le_refl _) (AlgHom.id R A) (AlgHom.id R A) hI
 
+omit [TopologicalSpace R] [IsAdicRing I] [TopologicalSpace (CompletedTensorProduct R I A A)]
+  [IsAdicRing (idealOfDefinition R I A A)] in
 /-- The affine diagonal `Δ_{A/R} : Spf A ⟶ Spf (A ⊗̂_R A)` is, on underlying continuous maps,
 `FormalSpectrum.map` of the codiagonal `∇`. -/
 theorem diagonal_base_eq (hI : I.FG) :
@@ -114,6 +120,8 @@ theorem diagonal_base_eq (hI : I.FG) :
         (codiagonal_le_comap hI) :=
   rfl
 
+omit [TopologicalSpace R] [IsAdicRing I] [TopologicalSpace (CompletedTensorProduct R I A A)]
+  [IsAdicRing (idealOfDefinition R I A A)] in
 /-- The underlying continuous map of the affine diagonal `Δ_{A/R} : Spf A ⟶ Spf (A ⊗̂_R A)` is a
 **closed topological embedding** (EGA I §10.15): `Spf A` maps homeomorphically onto a closed subset
 of `Spf (A ⊗̂_R A)`. This is the topological `base_closed` half of "`Δ_{A/R}` is a closed
@@ -126,6 +134,8 @@ theorem isClosedEmbedding_diagonal_base (hI : I.FG) :
   exact isClosedEmbedding_map_of_surjective (idealOfDefinition R I A A) (I.map (algebraMap R A))
     (codiagonal R I A) (codiagonal_le_comap hI) codiagonal_surjective
 
+omit [TopologicalSpace R] [IsAdicRing I] [TopologicalSpace (CompletedTensorProduct R I A A)]
+  [IsAdicRing (idealOfDefinition R I A A)] in
 /-- The **range** of the diagonal's base map is the vanishing locus of the kernel of the level-`0`
 reduction of the codiagonal: the image of `Δ_{A/R}` is the closed "diagonal locus" in
 `Spf (A ⊗̂_R A)` (EGA I §10.15). -/

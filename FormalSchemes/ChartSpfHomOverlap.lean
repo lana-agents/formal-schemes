@@ -1,9 +1,12 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.ThickeningChartSpfHom
 import FormalSchemes.ThickeningHomExt
 import FormalSchemes.ThickeningMapNatural
 import FormalSchemes.BasicOpenChartOverlapLegs
-
-set_option linter.style.header false
 
 /-!
 # The chart morphisms agree on the overlap `D(r·s)` (EGA I, 10.6.10)

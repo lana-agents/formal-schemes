@@ -1,7 +1,10 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.ChartedSchemeDatum
 import FormalSchemes.SpecAwayOverlapLegs
-
-set_option linter.style.header false
 
 /-!
 # A smart constructor for `ChartedSchemeDatum` from localization data (EGA I, 10.8)

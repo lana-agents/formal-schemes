@@ -1,11 +1,14 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.GeneralFibreProductBothObject
 import FormalSchemes.CompletedTensorBaseChange
 import FormalSchemes.GlueDataImageInter
 import FormalSchemes.GeneralFibreProductBothOverlapRange
 import FormalSchemes.CompletedTensorAwayInterchangePullbackLegs
 import FormalSchemes.AwayTopFiniteType
-
-set_option linter.style.header false
 
 /-!
 # The base change of a general fibre product, glued from its charts

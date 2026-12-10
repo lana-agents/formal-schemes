@@ -1,12 +1,9 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.TateSelfProductGlueTPrime
-
-set_option linter.style.header false
--- The completed-tensor interchange charts range over the nested localization/completion towers of
--- the completed tensor product, which are slow for the elaborator and the kernel; raise the budgets
--- (matching `TateSelfProductGlueTPrime.lean`).
-set_option linter.style.setOption false
-set_option maxHeartbeats 3200000
-set_option synthInstance.maxHeartbeats 1000000
 
 /-!
 # `tateSelfProductGlueT'` is an isomorphism (the cocycle input for brick c3)
@@ -78,6 +75,10 @@ theorem image_preimage_eq_of_comp_eq {α β : Type*} {h : α → α} {g : α →
 
 /-! ### The three shape equalities (and their two swapped variants) -/
 
+set_option maxHeartbeats 3200000 in
+-- The completed-tensor interchange charts range over the nested localization/completion towers of
+-- the completed tensor product, which are slow for the elaborator and the kernel; raise the budgets
+-- (matching `TateSelfProductGlueTPrime.lean`).
 /-- **First shape, equality.** The `⊆` version `tateSelfProductFirstTransition_image_subset`
 upgraded to `=` via surjectivity of the transition base map. -/
 theorem tateSelfProductFirstTransition_image_eq (hI : I.FG) :
@@ -99,6 +100,10 @@ theorem tateSelfProductFirstTransition_image_eq (hI : I.FG) :
     rw [firstTransition_comp_secondProj R I q hI]
   simpa only [LocallyRingedSpace.comp_base, TopCat.coe_comp] using h1
 
+set_option maxHeartbeats 3200000 in
+-- The completed-tensor interchange charts range over the nested localization/completion towers of
+-- the completed tensor product, which are slow for the elaborator and the kernel; raise the budgets
+-- (matching `TateSelfProductGlueTPrime.lean`).
 /-- **Right shape, equality.** The `⊆` version `tateSelfProductRightTransition_image_subset`
 upgraded to `=`. -/
 theorem tateSelfProductRightTransition_image_eq (hI : I.FG) :
@@ -118,6 +123,10 @@ theorem tateSelfProductRightTransition_image_eq (hI : I.FG) :
     rw [rightTransition_comp_firstProj R I q hI]
   simpa only [LocallyRingedSpace.comp_base, TopCat.coe_comp] using h1
 
+set_option maxHeartbeats 3200000 in
+-- The completed-tensor interchange charts range over the nested localization/completion towers of
+-- the completed tensor product, which are slow for the elaborator and the kernel; raise the budgets
+-- (matching `TateSelfProductGlueTPrime.lean`).
 /-- **Both shape, equality.** Both regions are `Set.univ` (the both-overlap range sits inside each
 single-factor range), and `t_both '' univ = univ` is surjectivity of the transition base map. -/
 theorem tateSelfProductBothTransition_image_eq (hI : I.FG) :
@@ -137,6 +146,10 @@ theorem tateSelfProductBothTransition_image_eq (hI : I.FG) :
   rw [hs, ht, Set.image_univ, Set.range_eq_univ]
   exact (bijective_hom_base (tateSelfProductBothTransition R I q hI)).surjective
 
+set_option maxHeartbeats 3200000 in
+-- The completed-tensor interchange charts range over the nested localization/completion towers of
+-- the completed tensor product, which are slow for the elaborator and the kernel; raise the budgets
+-- (matching `TateSelfProductGlueTPrime.lean`).
 /-- **First shape, swapped ordering, equality.** Cf. `tateSelfProductFirstTransition_image_subset'`;
 both regions equal `f_first ⁻¹' range f_second`, so this is the base first-shape equality with the
 `range f_both` region rewritten. -/
@@ -155,6 +168,10 @@ theorem tateSelfProductFirstTransition_image_eq' (hI : I.FG) :
   rw [hset, tateSelfProductFirstTransition_image_eq R I q hI]
   exact hset
 
+set_option maxHeartbeats 3200000 in
+-- The completed-tensor interchange charts range over the nested localization/completion towers of
+-- the completed tensor product, which are slow for the elaborator and the kernel; raise the budgets
+-- (matching `TateSelfProductGlueTPrime.lean`).
 /-- **Right shape, swapped ordering, equality.** Cf. `tateSelfProductRightTransition_image_subset'`.
 -/
 theorem tateSelfProductRightTransition_image_eq' (hI : I.FG) :
@@ -172,6 +189,10 @@ theorem tateSelfProductRightTransition_image_eq' (hI : I.FG) :
   rw [hset, tateSelfProductRightTransition_image_eq R I q hI]
   exact hset
 
+set_option maxHeartbeats 3200000 in
+-- The completed-tensor interchange charts range over the nested localization/completion towers of
+-- the completed tensor product, which are slow for the elaborator and the kernel; raise the budgets
+-- (matching `TateSelfProductGlueTPrime.lean`).
 /-- **Both shape, swapped ordering, equality.** Both regions are `Set.univ`; cf.
 `tateSelfProductBothTransition_image_subset'`. -/
 theorem tateSelfProductBothTransition_image_eq' (hI : I.FG) :
@@ -193,6 +214,10 @@ theorem tateSelfProductBothTransition_image_eq' (hI : I.FG) :
 
 /-! ### The reduced range equality, and the pullback-form `H` as an equality -/
 
+set_option maxHeartbeats 3200000 in
+-- The completed-tensor interchange charts range over the nested localization/completion towers of
+-- the completed tensor product, which are slow for the elaborator and the kernel; raise the budgets
+-- (matching `TateSelfProductGlueTPrime.lean`).
 /-- **The reduced range equality** for every pairwise-distinct triple: the transition `t i j` maps
 the source triple-overlap region `(f i j) ⁻¹' range (f i k)` *onto* the target region
 `(f j i) ⁻¹' range (f j k)`. Same single `Bool × Bool` case split as

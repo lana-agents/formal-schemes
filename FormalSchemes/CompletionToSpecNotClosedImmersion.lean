@@ -1,10 +1,13 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.CompletionToSpecStalk
 import FormalSchemes.CountableLocalization
 import Mathlib.RingTheory.MvPowerSeries.Equiv
 import Mathlib.Data.Finsupp.Encodable
 import Mathlib.Data.Rat.Encodable
-
-set_option linter.style.header false
 
 /-!
 # `X_{/Y} ⟶ X` is **not** a closed immersion: the question, decided

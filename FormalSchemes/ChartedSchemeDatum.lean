@@ -1,8 +1,11 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.CompletionTwoPatchToScheme
 import FormalSchemes.SpecAwayOverlap
 import FormalSchemes.SpfRingEquivIso
-
-set_option linter.style.header false
 
 /-!
 # The arbitrary-index charted-scheme datum, and the glued scheme (EGA I, 10.8)
@@ -136,7 +139,6 @@ theorem specGlueIso_hom_comp_symm_hom {A B : Type u} [CommRing A] [CommRing B] (
 
 /-! ### The datum -/
 
-set_option linter.unusedVariables false in
 /-- **A family of affine charts glued along basic opens, with an ideal in each chart.**
 
 The fields up to `hθ` are the two-patch line's input at an arbitrary index: chart rings `C i`, an
@@ -155,7 +157,7 @@ structure ChartedSchemeDatum where
   /-- The ideal of the `i`-th chart along which it is to be completed. Unrelated to the others. -/
   K : ∀ i, Ideal (C i)
   /-- The away element cutting out the overlap of the `i`-th chart with the `j`-th. -/
-  g : ∀ (i j : J), C i
+  g : ∀ i : J, J → C i
   /-- The identification of the two presentations of the double overlap, at the localization. -/
   θ : ∀ (i j : J), i ≠ j →
     (Localization.Away (g i j) ≃+* Localization.Away (g j i))

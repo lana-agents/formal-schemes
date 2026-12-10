@@ -1,7 +1,10 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.ChartedSchemeDatumAlgebraData
 import FormalSchemes.CompletionAwayOverlapLegs
-
-set_option linter.style.header false
 
 /-!
 # The glued formal completion of a charted scheme, at an arbitrary index (EGA I, 10.8)
@@ -139,7 +142,6 @@ private theorem ccMapSymmEq {R S : Type u} [CommRing R] [CommRing S] (e : R ≃+
 
 /-! ### The datum -/
 
-set_option linter.unusedVariables false in
 /-- **A family of affine charts glued along basic opens, with an ideal in each chart, presented by
 localization data.** -/
 structure ChartedCompletionDatum where
@@ -153,7 +155,7 @@ structure ChartedCompletionDatum where
   /-- Every ideal is finitely generated, which `formalCompletion` needs to name the chart. -/
   hK : ∀ i, (K i).FG
   /-- The away element cutting out the overlap of the `i`-th chart with the `j`-th. -/
-  g : ∀ (i j : J), C i
+  g : ∀ i : J, J → C i
   /-- The identification of the two presentations of the double overlap, at the localization. -/
   θ : ∀ (i j : J), i ≠ j →
     (Localization.Away (g i j) ≃+* Localization.Away (g j i))

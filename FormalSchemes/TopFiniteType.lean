@@ -1,8 +1,11 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.AdicQuotient
 import FormalSchemes.RestrictedPowerSeriesNoetherian
 import FormalSchemes.SpfMap
-
-set_option linter.style.header false
 
 /-!
 # Algebras topologically of finite type

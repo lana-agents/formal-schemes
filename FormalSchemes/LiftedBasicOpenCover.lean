@@ -1,12 +1,11 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.OpenImmersionSourceFormalScheme
 import FormalSchemes.AdicOnSections
 import FormalSchemes.OpenCoverHomExt
-
-set_option linter.style.header false
-set_option linter.style.setOption false
-set_option linter.unusedSectionVars false
-set_option maxHeartbeats 3200000
-set_option synthInstance.maxHeartbeats 1000000
 
 /-!
 # Covering the source of an open immersion into `Spf J` by lifted basic-open charts
@@ -62,6 +61,7 @@ namespace AlgebraicGeometry.FormalScheme
 
 variable {S : Type u} [CommRing S] [TopologicalSpace S] {J : Ideal S} [IsAdicRing J]
 
+omit [TopologicalSpace S] [IsAdicRing J] in
 /-- The lift of a basic-open chart of `Spf J` (whose range sits inside `range pf`) through the open
 immersion `pf` is again an open immersion. Mirrors `exists_lifted_affineChart`. -/
 theorem isOpenImmersion_lift_basicOpenChart {W : LocallyRingedSpace.{u}}

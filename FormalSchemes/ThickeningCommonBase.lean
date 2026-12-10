@@ -1,7 +1,10 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.ThickeningCocone
 import FormalSchemes.TwoAdicWitness
-
-set_option linter.style.header false
 
 /-!
 # A compatible family out of the thickenings has a single base map (EGA I, 10.6.10)
@@ -70,7 +73,7 @@ n)).base`, whose type Lean spells `↑(Spec.locallyRingedSpaceObj _).toPresheafe
 `Spec.topMap` wants `Spec.topObj _`. The two are definitionally equal, `rw` will not see it, and
 the error carries the familiar *"not type-correct under the `instances` transparency level"*
 note. Naming the factor with `change` fixes it; `set_option backward.isDefEq.respectTransparency
-false` is not needed and this file sets no options beyond the header linter.
+false` is not needed and this file sets no options.
 
 ## References
 

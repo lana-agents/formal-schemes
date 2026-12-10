@@ -1,13 +1,13 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.TateSelfProductCone
 import FormalSchemes.TateSelfProductProjectionRight
 import FormalSchemes.DiagonalClosedEmbedding
 import FormalSchemes.ClosedImmersionSections
 import FormalSchemes.ClosedImmersionSplitMono
-
-set_option linter.style.header false
-set_option linter.style.setOption false
-set_option maxHeartbeats 3200000
-set_option synthInstance.maxHeartbeats 1000000
 
 /-!
 # The diagonal of the Tate curve model and its separatedness over `Spf R`
@@ -131,7 +131,6 @@ theorem codiagonal_naturality (f : A →ₐ[R] A') (hI : I.FG) :
   · rw [RingHom.comp_apply, RingHom.comp_apply, map_inr, codiag_inr', codiag_inr']
     rfl
 
-set_option linter.unusedSectionVars false in
 /-- **Topology-free `codiagonal_le_comap`.** The codiagonal `∇ : A ⊗̂_R A →+* A` carries the ideal
 of definition of `A ⊗̂_R A` into `I·A`. The Mathlib-layer `codiagonal_le_comap`
 (`DiagonalClosedEmbedding`) carries spurious `[TopologicalSpace R] [IsAdicRing I]` section
@@ -435,6 +434,8 @@ def diagChartYY (hI : I.FG) :
           (overlapY R I q)]
       exact FormalSpectrum.le_comap_congrIdeal _)
 
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
 /-- **Diagonal/localization factorisation (x).** The `x`-overlap chart followed by the affine
 diagonal factors through the localized `(x,x)` diagonal and the both-factor interchange chart. -/
 theorem overlapChart_comp_diagChart_x (hI : I.FG) :
@@ -502,6 +503,8 @@ theorem overlapChart_comp_diagChart_x (hI : I.FG) :
     ← FormalSpectrum.locallyRingedSpaceMap_comp (hIK := hIK_R)]
   exact FormalSpectrum.locallyRingedSpaceMap_congr _ _ _ _ _ _ hring
 
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
 /-- **Diagonal/localization factorisation (y).** -/
 theorem overlapChart_comp_diagChart_y (hI : I.FG) :
     annulusOverlapChartY R I q ≫ diagChart R I q hI =
@@ -570,6 +573,8 @@ theorem overlapChart_comp_diagChart_y (hI : I.FG) :
 
 /-! ### The transition reconciliation on the diagonal charts -/
 
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
 omit [IsNoetherianRing R] in
 /-- **Diagonal-chart transition reconciliation.** Through the affine diagonals, the annulus chart
 transition `annulusChartTransitionSpf` realises the diagonal both-summand transition
@@ -655,6 +660,8 @@ theorem diagXX_transition (hI : I.FG) :
     ← FormalSpectrum.locallyRingedSpaceMap_comp (hIK := hIK_R)]
   exact FormalSpectrum.locallyRingedSpaceMap_congr _ _ _ _ _ _ hring
 
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
 set_option maxRecDepth 4000 in
 omit [IsNoetherianRing R] in
 /-- Diagonal-chart transition reconciliation (inversion); mirror of `diagXX_transition`

@@ -1,13 +1,12 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.ClosedImmersionIso
 import FormalSchemes.GeneralSeparatedTopological
 import FormalSchemes.TateDiagonalClosedImmersion
 import FormalSchemes.TateFibreProductIso
-
-set_option linter.style.header false
-set_option linter.style.setOption false
-set_option linter.unusedSectionVars false
-set_option maxHeartbeats 3200000
-set_option synthInstance.maxHeartbeats 1000000
 
 /-!
 # The Tate curve model is separated over `Spf R` (EGA I §10.15)
@@ -97,16 +96,17 @@ def tateSchemeDiagonal (hq : q ∈ I) (hI : I.FG) :
     tateCurveModel R I q hq hI ⟶ tateSelfProductInv R I q hq hI :=
   FormalScheme.Hom.mk (tateSelfProductDiagonal R I q hq hI)
 
+omit [TopologicalSpace R] [IsAdicRing I] in
 /-- Its underlying locally-ringed-space morphism is the glued diagonal. -/
 theorem tateSchemeDiagonal_toLRSHom (hq : q ∈ I) (hI : I.FG) :
     (tateSchemeDiagonal R I q hq hI).toLRSHom = tateSelfProductDiagonal R I q hq hI := rfl
 
+omit [TopologicalSpace R] [IsAdicRing I] in
 /-- **The glued Tate diagonal is a closed immersion of formal schemes** — #243, repackaged. -/
 theorem tateSchemeDiagonal_isClosedImmersion (hq : q ∈ I) (hI : I.FG) :
     FormalScheme.IsClosedImmersion (tateSchemeDiagonal R I q hq hI) where
   base_closedEmbedding := isClosedEmbedding_tateSelfProductDiagonal_base R I q hq hI
   surjective_stalkMap := tateSelfProductDiagonal_surjective_stalkMap R I q hq hI
-
 
 /-- The underlying locally-ringed-space morphism of the conjugated diagonal. -/
 theorem tateConjugatedDiagonal_toLRSHom (hq : q ∈ I) (hI : I.FG) :
@@ -210,7 +210,6 @@ theorem tate_schemeDiagonal'_eq (hq : q ∈ I) (hI : I.FG) :
           m ≫ (tateDiagonalDatum R I q B hq hI).xStructMap)
         (BothChartedFibreDatumXY.diagonal'_comp_pr₁ _ _ _ _)).trans (Category.id_comp _))
 
-
 /-! ### Separatedness -/
 
 /-- **The Tate curve model `𝔈_q` is separated over `Spf R`** (EGA I §10.15), in the §10.15
@@ -225,7 +224,6 @@ theorem tate_isSeparated (hq : q ∈ I) (hI : I.FG) :
   rw [tate_schemeDiagonal'_eq R I q B hq hI]
   exact FormalScheme.IsClosedImmersion.iso_comp _
     ((tateSchemeDiagonal_isClosedImmersion R I q hq hI).comp_iso _)
-
 
 end AlgebraicGeometry
 

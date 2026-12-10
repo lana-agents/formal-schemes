@@ -1,8 +1,11 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.ActionQuotientColimit
 import FormalSchemes.TateQuotientMap
 import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.HasColimits
-
-set_option linter.style.header false
 
 /-!
 # The generic quotient exists for locally ringed spaces, and it is `𝔈_q`

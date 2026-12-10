@@ -1,8 +1,11 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.GlobalSectionsHom
 import FormalSchemes.OpenCoverGlueMorphisms
 import FormalSchemes.OpenImmersionSourceFormalScheme
-
-set_option linter.style.header false
 
 /-!
 # Gluing a morphism into a formal spectrum out of a homomorphism on global sections

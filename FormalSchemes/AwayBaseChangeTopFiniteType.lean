@@ -1,15 +1,12 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.AdicCompletionCongrIdealAlg
 import FormalSchemes.AwayTopFiniteType
 import FormalSchemes.CompletedTensorAwayInterchange
 import FormalSchemes.TopFiniteTypeBaseChange
-
-set_option linter.style.header false
-set_option linter.style.setOption false
--- The composite runs through three nested localization/completion towers (`R{1/c}^ ⊗̂_R A`, the
--- interchange, and `A{1/(c·A)}^`); the `isDefEq` checks that unfold `awayCompletion` and
--- `CompletedTensorProduct` through `AdicCompletion` are what costs the heartbeats.
-set_option maxHeartbeats 1600000
-set_option synthInstance.maxHeartbeats 1000000
 
 /-!
 # The away base change of a topologically-finite-type algebra (EGA I §10.13)

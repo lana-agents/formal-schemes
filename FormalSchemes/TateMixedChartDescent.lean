@@ -1,16 +1,14 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.CoproductOpenImmersion
 import FormalSchemes.GlueDataImageInter
 import FormalSchemes.GraphCodiagonalClosedEmbedding
 import FormalSchemes.TateDiagonalClosedCover
 import FormalSchemes.TateGraphCodiagonalFactor
 import FormalSchemes.TateSelfProductMixedGlue
-
-set_option linter.style.header false
-set_option linter.style.setOption false
-set_option linter.unusedSectionVars false
-set_option maxHeartbeats 3200000
-set_option synthInstance.maxHeartbeats 1000000
-set_option maxRecDepth 8000
 
 /-!
 # Descending a mixed chart of the Tate self-product into the overlap summands
@@ -49,6 +47,8 @@ companion, ring-theoretic half.
 
 * [Grothendieck, *Éléments de géométrie algébrique I*][EGA1], Ch. I, §10.15.
 -/
+
+set_option maxRecDepth 8000
 
 noncomputable section
 
@@ -125,6 +125,7 @@ theorem mixedChartDescent (hq : q ∈ I) (hI : I.FG) {W : LocallyRingedSpace.{u}
 
 section GlueF
 
+omit [IsNoetherianRing R] in
 /-- The glue datum's overlap inclusion for a pair of distinct charts is the corresponding merged
 overlap chart, up to the `eqToHom` produced by `CategoryTheory.GlueData'.f'`; on ranges this makes
 the former land inside the latter. -/
@@ -147,6 +148,9 @@ private theorem glueF_range_subset_second_ft (hq : q ∈ I) (hI : I.FG) :
       rfl]
   exact range_comp_base_subset _ _
 
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
+omit [IsNoetherianRing R] in
 private theorem glueF_range_subset_first_ft (hq : q ∈ I) (hI : I.FG) :
     Set.range ⇑((tateSelfProductLRSGlueDataInv R I q hq hI).toGlueData.f
           ⟨(false, true)⟩ ⟨(true, true)⟩ ≫
@@ -166,6 +170,7 @@ private theorem glueF_range_subset_first_ft (hq : q ∈ I) (hI : I.FG) :
       rfl]
   exact range_comp_base_subset _ _
 
+omit [IsNoetherianRing R] in
 private theorem glueF_range_subset_second_tf (hq : q ∈ I) (hI : I.FG) :
     Set.range ⇑((tateSelfProductLRSGlueDataInv R I q hq hI).toGlueData.f
           ⟨(true, false)⟩ ⟨(true, true)⟩ ≫
@@ -185,6 +190,9 @@ private theorem glueF_range_subset_second_tf (hq : q ∈ I) (hI : I.FG) :
       rfl]
   exact range_comp_base_subset _ _
 
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
+omit [IsNoetherianRing R] in
 private theorem glueF_range_subset_first_tf (hq : q ∈ I) (hI : I.FG) :
     Set.range ⇑((tateSelfProductLRSGlueDataInv R I q hq hI).toGlueData.f
           ⟨(true, false)⟩ ⟨(false, false)⟩ ≫
@@ -227,6 +235,10 @@ theorem mixedChartDescent_second_ft (hq : q ∈ I) (hI : I.FG)
     (glueF_range_subset_second_ft R I q hq hI)
     (tateSelfProduct_second_glue_condition_inv_ft R I q hq hI) z hz
 
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
+set_option synthInstance.maxHeartbeats 1000000 in
+-- Instance synthesis here exceeds the default synthInstance heartbeat budget.
 /-- **Chart `(false, true)` against the diagonal chart `(true, true)`.** The two differ in the
 first factor, so the overlap object is `Spf(A{1/x} ⊗̂ A) ⨿ Spf(A{1/y} ⊗̂ A)`. -/
 theorem mixedChartDescent_first_ft (hq : q ∈ I) (hI : I.FG)
@@ -264,6 +276,10 @@ theorem mixedChartDescent_second_tf (hq : q ∈ I) (hI : I.FG)
     (glueF_range_subset_second_tf R I q hq hI)
     (tateSelfProduct_second_glue_condition_inv_tf R I q hq hI) z hz
 
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
+set_option synthInstance.maxHeartbeats 1000000 in
+-- Instance synthesis here exceeds the default synthInstance heartbeat budget.
 /-- **Chart `(true, false)` against the diagonal chart `(false, false)`** (first factor differs). -/
 theorem mixedChartDescent_first_tf (hq : q ∈ I) (hI : I.FG)
     (z : locallyRingedSpaceObj
@@ -378,6 +394,7 @@ theorem mixedChartSplit_first_tf (hq : q ∈ I) (hI : I.FG)
 
 /-! ### Transport of closedness from the affine chart to the cover -/
 
+omit [IsNoetherianRing R] in
 /-- **Chart transport.** A set of the glued Tate self-product has closed coe-preimage in the chart
 `p` of `tateSelfProductChartCover` as soon as its preimage under the affine chart inclusion `ι p`
 is closed. This is the `ψ`-step of `restrictPreimage_diagonal_diagChart`, stated once for an
@@ -399,6 +416,7 @@ section GraphPieces
 
 variable [TopologicalSpace R] [IsAdicRing I] (hI : I.FG)
 
+omit [IsNoetherianRing R] [TopologicalSpace R] [IsAdicRing I] in
 /-- The `x`-side graph piece is closed in all of `Spf(A ⊗̂_R A)`. -/
 theorem isClosed_range_spfGraphCodiagX :
     haveI : IsAdicRing (annulusOverlapIdeal R I q) := annulusOverlap_isAdicRing R I q hI
@@ -411,6 +429,7 @@ theorem isClosed_range_spfGraphCodiagX :
   exact (CompletedTensorProduct.isClosedEmbedding_map_graphCodiagX
     (R := R) (I := I) (q := q) hI).isClosed_range
 
+omit [IsNoetherianRing R] [TopologicalSpace R] [IsAdicRing I] in
 /-- The `y`-side graph piece is closed in all of `Spf(A ⊗̂_R A)`. -/
 theorem isClosed_range_spfGraphCodiagY :
     haveI : IsAdicRing (annulusOverlapIdealY R I q) := annulusOverlapY_isAdicRing R I q hI
@@ -423,6 +442,7 @@ theorem isClosed_range_spfGraphCodiagY :
   exact (CompletedTensorProduct.isClosedEmbedding_map_graphCodiagY
     (R := R) (I := I) (q := q) hI).isClosed_range
 
+omit [IsNoetherianRing R] [TopologicalSpace R] [IsAdicRing I] in
 /-- The factor-swapped `x`-side graph piece is closed: `graphCodiagX ∘ comm` is surjective, being
 the composite of a surjection with the commutativity isomorphism. -/
 theorem isClosed_range_spfGraphCodiagXComm :
@@ -443,6 +463,7 @@ theorem isClosed_range_spfGraphCodiagXComm :
         (B := annulusAlgebra R I q) hI).surjective
   exact (FormalSpectrum.isClosedEmbedding_map_of_surjective _ _ _ _ hsurj).isClosed_range
 
+omit [IsNoetherianRing R] [TopologicalSpace R] [IsAdicRing I] in
 /-- The factor-swapped `y`-side graph piece is closed. -/
 theorem isClosed_range_spfGraphCodiagYComm :
     haveI : IsAdicRing (annulusOverlapIdealY R I q) := annulusOverlapY_isAdicRing R I q hI

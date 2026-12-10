@@ -1,11 +1,9 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.GeneralFibreProductBothAlgebraDataTPrimeFacAux
-
-set_option linter.style.header false
-set_option linter.style.setOption false
-set_option linter.style.openClassical false
-set_option linter.unusedVariables false
-set_option maxHeartbeats 3200000
-set_option synthInstance.maxHeartbeats 1000000
 
 /-!
 # Per-leaf cocycle closers for the dispatched triple-overlap transition `bothAlgDataT'`
@@ -42,8 +40,6 @@ universe u
 
 namespace AlgebraicGeometry
 
-open scoped Classical
-
 /-! ### The generic 3-fold `AlgEquiv` cocycle closer
 
 The `A`- and `B`-factor collapses reduce to: three `AlgEquiv`s composing (as `trans`) to the
@@ -70,7 +66,7 @@ variable {A : JX → Type u} {B : JY → Type u}
 variable [∀ i, CommRing (A i)] [∀ i, Algebra R (A i)]
 variable [∀ j, CommRing (B j)] [∀ j, Algebra R (B j)]
 
-variable (gX : ∀ i i' : JX, A i) (gY : ∀ j j' : JY, B j)
+variable (gX : ∀ i : JX, JX → A i) (gY : ∀ j : JY, JY → B j)
 variable
   (τX : ∀ (i i' : JX), i ≠ i' →
     (awayCompletion (I.map (algebraMap R (A i))) (gX i i') ≃ₐ[R]

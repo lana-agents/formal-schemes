@@ -1,9 +1,12 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.ActionQuotientChartAt
 import FormalSchemes.TateChainInvLocallyFG
 import FormalSchemes.TateInvOverlapDiscontinuous
 import FormalSchemes.TateInvPeriodNodePoint
-
-set_option linter.style.header false
 
 /-!
 # Charts of `T_inv/⟨σ⟩`, and the node locus that is left

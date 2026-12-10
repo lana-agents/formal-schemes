@@ -1,11 +1,10 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.TateGraphCodiagonalBridge
 import FormalSchemes.TateSelfProductMixedGlue
-
-set_option linter.style.header false
-set_option linter.style.setOption false
-set_option maxHeartbeats 3200000
-set_option synthInstance.maxHeartbeats 1000000
-set_option maxRecDepth 8000
 
 /-!
 # The graph-codiagonal factorisations of the mixed Tate self-product charts
@@ -40,6 +39,8 @@ and the resulting range inclusions `range_spfGraphCodiag*_subset` into `range Δ
 
 * [Grothendieck, *Éléments de géométrie algébrique I*][EGA1], Ch. I, §10.15.
 -/
+
+set_option maxRecDepth 8000
 
 noncomputable section
 open Ideal AlgebraicGeometry CategoryTheory CategoryTheory.Limits FormalSpectrum
@@ -81,6 +82,7 @@ def spfGraphLiftX (hI : I.FG) :
     have h := graphLiftX_mem_pow R I q hI 1 (by rwa [pow_one])
     rwa [pow_one] at h)
 
+omit [IsNoetherianRing R] [TopologicalSpace R] [IsAdicRing I] in
 /-- **(A)** The `x`-side graph codiagonal factors through the `y`-summand of the second-factor
 overlap chart. -/
 theorem spfGraphCodiagX_eq (hI : I.FG) :
@@ -127,6 +129,9 @@ def spfLocX (hI : I.FG) :
         ← IsScalarTower.algebraMap_eq R (annulusAlgebra R I q) (annulusOverlap R I q),
         overlapIdeal_eq_map]))
 
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
+omit [TopologicalSpace R] [IsAdicRing I] in
 /-- **(B)** The graph lift, transported back through the second-factor inversion transition and the
 `x`-summand chart, is the diagonal chart along the structural map. -/
 theorem spfGraphLiftX_comp_transition (hI : I.FG) :
@@ -201,6 +206,9 @@ theorem spfGraphLiftX_comp_transition (hI : I.FG) :
   exact FormalSpectrum.locallyRingedSpaceMap_congr _ _ _ _ _ _
     (graphLiftX_comp_map_transition R I q hI)
 
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
+omit [TopologicalSpace R] [IsAdicRing I] in
 /-- **The `x`-piece of the mixed chart `(false, true)` lands in the diagonal.** -/
 theorem spfGraphCodiagX_comp_ι_ft (hq : q ∈ I) (hI : I.FG) :
     haveI : IsAdicRing (annulusOverlapIdeal R I q) := annulusOverlap_isAdicRing R I q hI
@@ -304,7 +312,7 @@ def spfInvLocXY (hI : I.FG) :
       rw [h0, ← annulus_map_eq, ← Ideal.map_map, h1,
         map_annulusOverlapInversion_annulusOverlapIdeal]))
 
-set_option linter.unusedSectionVars false in
+omit [IsNoetherianRing R] [TopologicalSpace R] [IsAdicRing I] in
 /-- **(A)** for the `y`-piece: the `y`-side graph codiagonal factors through the `y`-summand of the
 first-factor overlap chart. -/
 theorem spfGraphCodiagY_eq (hI : I.FG) :
@@ -339,7 +347,9 @@ theorem spfGraphCodiagY_eq (hI : I.FG) :
   exact FormalSpectrum.locallyRingedSpaceMap_congr _ _ _ _ _ _
     (graphLiftY_comp_map R I q hI).symm
 
-set_option linter.unusedSectionVars false in
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
+omit [TopologicalSpace R] [IsAdicRing I] in
 /-- **(B)** for the `y`-piece. -/
 theorem spfGraphLiftY_comp_transition (hI : I.FG) :
     haveI : IsAdicRing (annulusOverlapIdealY R I q) := annulusOverlapY_isAdicRing R I q hI
@@ -432,7 +442,9 @@ theorem spfGraphLiftY_comp_transition (hI : I.FG) :
   exact FormalSpectrum.locallyRingedSpaceMap_congr _ _ _ _ _ _
     (graphLiftY_comp_map_transition R I q hI)
 
-set_option linter.unusedSectionVars false in
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
+omit [TopologicalSpace R] [IsAdicRing I] in
 /-- **The `y`-piece of the mixed chart `(false, true)` lands in the diagonal.** -/
 theorem spfGraphCodiagY_comp_ι_ft (hq : q ∈ I) (hI : I.FG) :
     haveI : IsAdicRing (annulusOverlapIdealY R I q) := annulusOverlapY_isAdicRing R I q hI
@@ -482,7 +494,7 @@ For the other mixed chart the roles of the two tensor factors are exchanged; the
 the graph codiagonals precomposed with the commutativity swap `commHom`.
 -/
 
-set_option linter.unusedSectionVars false in
+omit [IsNoetherianRing R] [TopologicalSpace R] [IsAdicRing I] in
 theorem commHom_le_comap_self (hI : I.FG) :
     idealOfDefinition R I (annulusAlgebra R I q) (annulusAlgebra R I q) ≤
       (idealOfDefinition R I (annulusAlgebra R I q) (annulusAlgebra R I q)).comap
@@ -499,6 +511,8 @@ theorem commHom_le_comap_self (hI : I.FG) :
     (show x ∈ _ ^ 1 by rwa [pow_one])
   rwa [pow_one] at h
 
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
 /-- `Spf` of the swapped `x`-side graph codiagonal. -/
 def spfGraphCodiagXComm (hI : I.FG) :
     haveI : IsAdicRing (annulusOverlapIdeal R I q) := annulusOverlap_isAdicRing R I q hI
@@ -519,6 +533,8 @@ def spfGraphCodiagXComm (hI : I.FG) :
       rw [Ideal.mem_comap, RingHom.comp_apply]
       exact graphCodiagX_le_comap hI (commHom_le_comap_self R I q hI hx))
 
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
 /-- `Spf` of the swapped `y`-side graph codiagonal. -/
 def spfGraphCodiagYComm (hI : I.FG) :
     haveI : IsAdicRing (annulusOverlapIdealY R I q) := annulusOverlapY_isAdicRing R I q hI
@@ -580,7 +596,7 @@ def spfGraphLiftYX (hI : I.FG) :
     have h := graphLiftYX_mem_pow R I q hI 1 (by rwa [pow_one])
     rwa [pow_one] at h)
 
-set_option linter.unusedSectionVars false in
+omit [TopologicalSpace R] [IsAdicRing I] in
 theorem locX_comp_codiagonal_le_comap (hI : I.FG) :
     haveI : IsAdicRing (I.map (algebraMap R (annulusAlgebra R I q))) :=
       annulus_isAdicRing_map R I q hI
@@ -606,7 +622,7 @@ theorem locX_comp_codiagonal_le_comap (hI : I.FG) :
     rwa [pow_one] at this
   exact h1.le (Ideal.mem_map_of_mem _ hc)
 
-set_option linter.unusedSectionVars false in
+omit [TopologicalSpace R] [IsAdicRing I] in
 theorem invLocXY_comp_codiagonal_le_comap (hI : I.FG) :
     haveI : IsAdicRing (I.map (algebraMap R (annulusAlgebra R I q))) :=
       annulus_isAdicRing_map R I q hI
@@ -638,7 +654,9 @@ theorem invLocXY_comp_codiagonal_le_comap (hI : I.FG) :
     rwa [pow_one] at this
   exact hid.le (Ideal.mem_map_of_mem _ hc)
 
-set_option linter.unusedSectionVars false in
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
+omit [IsNoetherianRing R] [TopologicalSpace R] [IsAdicRing I] in
 /-- **(A)** for the swapped `x`-piece. -/
 theorem spfGraphCodiagXComm_eq (hI : I.FG) :
     haveI : IsAdicRing (annulusOverlapIdeal R I q) := annulusOverlap_isAdicRing R I q hI
@@ -674,7 +692,9 @@ theorem spfGraphCodiagXComm_eq (hI : I.FG) :
   exact FormalSpectrum.locallyRingedSpaceMap_congr _ _ _ _ _ _
     (graphLiftXY_comp_map R I q hI).symm
 
-set_option linter.unusedSectionVars false in
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
+omit [TopologicalSpace R] [IsAdicRing I] in
 /-- **(B)** for the swapped `x`-piece. -/
 theorem spfGraphLiftXY_comp_transition (hI : I.FG) :
     haveI : IsAdicRing (annulusOverlapIdeal R I q) := annulusOverlap_isAdicRing R I q hI
@@ -743,7 +763,9 @@ theorem spfGraphLiftXY_comp_transition (hI : I.FG) :
   exact FormalSpectrum.locallyRingedSpaceMap_congr _ _ _ _ _ _
     (graphLiftXY_comp_map_transition R I q hI)
 
-set_option linter.unusedSectionVars false in
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
+omit [TopologicalSpace R] [IsAdicRing I] in
 /-- **The `x`-piece of the mixed chart `(true, false)` lands in the diagonal.** -/
 theorem spfGraphCodiagXComm_comp_ι_tf (hq : q ∈ I) (hI : I.FG) :
     haveI : IsAdicRing (annulusOverlapIdeal R I q) := annulusOverlap_isAdicRing R I q hI
@@ -788,7 +810,9 @@ theorem spfGraphCodiagXComm_comp_ι_tf (hq : q ∈ I) (hI : I.FG) :
           (tateSelfProductFormalGlueDataInv R I q hq hI).ι ⟨(false, false)⟩ := by
         rw [spfGraphLiftXY_comp_transition R I q hI]; simp only [Category.assoc]
 
-set_option linter.unusedSectionVars false in
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
+omit [IsNoetherianRing R] [TopologicalSpace R] [IsAdicRing I] in
 /-- **(A)** for the swapped `y`-piece. -/
 theorem spfGraphCodiagYComm_eq (hI : I.FG) :
     haveI : IsAdicRing (annulusOverlapIdealY R I q) := annulusOverlapY_isAdicRing R I q hI
@@ -821,7 +845,9 @@ theorem spfGraphCodiagYComm_eq (hI : I.FG) :
   exact FormalSpectrum.locallyRingedSpaceMap_congr _ _ _ _ _ _
     (graphLiftYX_comp_map R I q hI).symm
 
-set_option linter.unusedSectionVars false in
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
+omit [TopologicalSpace R] [IsAdicRing I] in
 /-- **(B)** for the swapped `y`-piece. -/
 theorem spfGraphLiftYX_comp_transition (hI : I.FG) :
     haveI : IsAdicRing (annulusOverlapIdealY R I q) := annulusOverlapY_isAdicRing R I q hI
@@ -884,7 +910,9 @@ theorem spfGraphLiftYX_comp_transition (hI : I.FG) :
   exact FormalSpectrum.locallyRingedSpaceMap_congr _ _ _ _ _ _
     (graphLiftYX_comp_map_transition R I q hI)
 
-set_option linter.unusedSectionVars false in
+set_option maxHeartbeats 3200000 in
+-- Elaborating this declaration exceeds the default heartbeat budget.
+omit [TopologicalSpace R] [IsAdicRing I] in
 /-- **The `y`-piece of the mixed chart `(true, false)` lands in the diagonal.** -/
 theorem spfGraphCodiagYComm_comp_ι_tf (hq : q ∈ I) (hI : I.FG) :
     haveI : IsAdicRing (annulusOverlapIdealY R I q) := annulusOverlapY_isAdicRing R I q hI
@@ -937,7 +965,7 @@ theorem range_comp_comp_base_subset {W X Y Z : LocallyRingedSpace.{u}}
   rintro y ⟨w, rfl⟩
   exact ⟨g.base (f.base w), rfl⟩
 
-set_option linter.unusedSectionVars false in
+omit [TopologicalSpace R] [IsAdicRing I] in
 /-- The factorisation of the glued diagonal on the `c`-chart: `ι c ≫ Δ = diagChart ≫ ι (c, c)`.
 (The same statement as the `424` scaffold's `curve_ι_comp_diagonal`, kept here so that this file
 is self-contained; drop one of the two copies when the scaffold lands.) -/
@@ -948,7 +976,7 @@ theorem curve_ι_comp_selfProductDiagonal (hq : q ∈ I) (hI : I.FG) (c : Bool) 
   rw [tateSelfProductDiagonal]
   exact (tateCurveFormalGlueData R I q hq hI).ι_glueMorphisms _ _ ⟨c⟩
 
-set_option linter.unusedSectionVars false in
+omit [TopologicalSpace R] [IsAdicRing I] in
 /-- **The `x`-piece of the chart `(false, true)` lies in `range Δ.base`.** -/
 theorem range_spfGraphCodiagX_ft_subset (hq : q ∈ I) (hI : I.FG) :
     haveI : IsAdicRing (annulusOverlapIdeal R I q) := annulusOverlap_isAdicRing R I q hI
@@ -964,7 +992,7 @@ theorem range_spfGraphCodiagX_ft_subset (hq : q ∈ I) (hI : I.FG) :
     ← curve_ι_comp_selfProductDiagonal R I q hq hI false]
   exact range_comp_comp_base_subset _ _ _
 
-set_option linter.unusedSectionVars false in
+omit [TopologicalSpace R] [IsAdicRing I] in
 /-- **The `y`-piece of the chart `(false, true)` lies in `range Δ.base`.** -/
 theorem range_spfGraphCodiagY_ft_subset (hq : q ∈ I) (hI : I.FG) :
     haveI : IsAdicRing (annulusOverlapIdealY R I q) := annulusOverlapY_isAdicRing R I q hI
@@ -980,7 +1008,7 @@ theorem range_spfGraphCodiagY_ft_subset (hq : q ∈ I) (hI : I.FG) :
     ← curve_ι_comp_selfProductDiagonal R I q hq hI true]
   exact range_comp_comp_base_subset _ _ _
 
-set_option linter.unusedSectionVars false in
+omit [TopologicalSpace R] [IsAdicRing I] in
 /-- **The `x`-piece of the chart `(true, false)` lies in `range Δ.base`.** -/
 theorem range_spfGraphCodiagXComm_tf_subset (hq : q ∈ I) (hI : I.FG) :
     haveI : IsAdicRing (annulusOverlapIdeal R I q) := annulusOverlap_isAdicRing R I q hI
@@ -996,7 +1024,7 @@ theorem range_spfGraphCodiagXComm_tf_subset (hq : q ∈ I) (hI : I.FG) :
     ← curve_ι_comp_selfProductDiagonal R I q hq hI false]
   exact range_comp_comp_base_subset _ _ _
 
-set_option linter.unusedSectionVars false in
+omit [TopologicalSpace R] [IsAdicRing I] in
 /-- **The `y`-piece of the chart `(true, false)` lies in `range Δ.base`.** -/
 theorem range_spfGraphCodiagYComm_tf_subset (hq : q ∈ I) (hI : I.FG) :
     haveI : IsAdicRing (annulusOverlapIdealY R I q) := annulusOverlapY_isAdicRing R I q hI

@@ -1,9 +1,12 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
 import FormalSchemes.ChartedDatumGlueMorphisms
 import FormalSchemes.GeneralFibreProductBothOverlapRange
 import FormalSchemes.BasicOpenCoverDatum
 import FormalSchemes.BasicOpenCoverSeparated
-
-set_option linter.style.header false
 
 /-!
 # The basic-open cover maps down to `Spf A` (EGA I §10.15)
