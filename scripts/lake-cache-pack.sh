@@ -3,13 +3,15 @@
 # build cache (see scripts/fetch-lake-cache.sh): `scripts/lake-cache-pack.sh OUTDIR`.
 #
 # Run after a complete `lake build`. Archives `.lake/build` of formal-schemes and of every package in
-# `lake-manifest.json` except mathlib and mathlib's own dependencies (those listed in
+# `lake-manifest.json` that has a `.lake/build` (a package that `lake build` never compiles is
+# skipped with a warning) except mathlib and mathlib's own dependencies (those listed in
 # `.lake/packages/mathlib/lake-manifest.json`), including the `.trace`/`.hash` files lake uses
 # to decide that a module is up to date. Paths in the archive are relative to the repository
 # root. Writes to OUTDIR:
 #   lake-cache.tar.xz.part-NN   the xz-compressed tar, split into parts below GitHub's 2 GiB
 #                               limit for release assets (concatenate them to decompress);
-#   lake-cache-manifest.txt     the key, the commit, the packages and the parts with sha256.
+#   lake-cache-manifest.txt     the key, the commit, the packages (`package NAME REV`; those
+#                               without a build as `not-built NAME REV`) and the parts with sha256.
 set -euo pipefail
 
 out="${1:?usage: scripts/lake-cache-pack.sh OUTDIR}"
@@ -27,13 +29,16 @@ provided="$( { echo mathlib; jq -r '.packages[].name' .lake/packages/mathlib/lak
 
 paths=(.lake/build)
 packages=()
+notbuilt=()
 while IFS=$'\t' read -r name rev; do
   if grep -qxF "$name" <<<"$provided"; then
     continue
   fi
   if [ ! -d ".lake/packages/$name/.lake/build" ]; then
-    echo "lake-cache-pack: .lake/packages/$name/.lake/build is missing; run a complete lake build first" >&2
-    exit 1
+    # Listed in the manifest but never compiled by `lake build` (e.g. not imported): nothing to pack.
+    echo "lake-cache-pack: warning: .lake/packages/$name/.lake/build is missing; skipping $name (not built)" >&2
+    notbuilt+=("$name $rev")
+    continue
   fi
   paths+=(".lake/packages/$name/.lake/build")
   packages+=("$name $rev")
@@ -50,6 +55,7 @@ tar --sort=name -cf - "${paths[@]}" \
   echo "toolchain $(cat lean-toolchain)"
   echo "created $(date -u +%Y-%m-%dT%H:%M:%SZ)"
   for p in "${packages[@]}"; do echo "package $p"; done
+  for p in "${notbuilt[@]}"; do echo "not-built $p"; done
   for f in "$out"/lake-cache.tar.xz.part-*; do
     echo "part $(basename "$f") $(sha256sum "$f" | cut -d' ' -f1) $(stat -c %s "$f")"
   done
